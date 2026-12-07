@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="B Studio crée le site web des commerces de quartier dans le Val-de-Marne et en Île-de-France.">
+<meta name="description" content="B Studio crée le site web des commerces locaux en Île-de-France.">
 <title>B Studio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
@@ -94,7 +94,8 @@ section>.wrap>header p{color:var(--muted);max-width:40em}
 .step h3{margin:8px 0 8px}
 .step p{color:var(--muted);font-size:.98rem}
 
-.prices{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.prices{display:grid;grid-template-columns:1fr;gap:20px}
+.forfaits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
 .price{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--surface);min-width:0}
 .price.main{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 .price .amount{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.2rem);letter-spacing:-0.03em;margin-top:8px;line-height:1}
@@ -102,6 +103,9 @@ section>.wrap>header p{color:var(--muted);max-width:40em}
 .price ul{margin:18px 0 0;padding-left:1.1em;display:grid;gap:6px;font-size:.98rem}
 .price:not(.main) ul{color:var(--muted)}
 .price .eyebrow{color:inherit;opacity:.8}
+.amtrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-top:8px}
+.amtrow .amount{margin-top:0}
+.noeng{font-size:.9rem;font-weight:600;color:var(--muted)}
 .note{margin-top:18px;color:var(--muted);font-size:.95rem}
 
 details{border-bottom:1px solid var(--line);padding-block:16px}
@@ -118,7 +122,7 @@ details p{margin-top:10px;color:var(--muted);max-width:42em}
 footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (max-width:820px){
-  .hero,.prices,.contact{grid-template-columns:1fr}
+  .hero,.prices,.contact,.forfaits{grid-template-columns:1fr}
   .hero{gap:40px;padding-block:28px 56px}
   .steps{grid-template-columns:1fr}
   .inc{grid-template-columns:1fr}
@@ -127,9 +131,9 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
   .btn{transition:filter .15s}
 }
 </style>
+
 </head>
 <body>
-
 
 <div class="wrap">
   <header class="top">
@@ -139,14 +143,14 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
 
   <div class="hero">
     <div>
-      <p class="eyebrow">Sites web pour commerces de quartier</p>
+      <p class="eyebrow">Sites web pour commerces locaux</p>
       <h1 style="margin-top:14px">Quand on cherche votre commerce, il faut qu’on vous trouve.</h1>
       <p class="lead">Je crée le site de votre boutique, de votre salon ou de votre restaurant : horaires, adresse, bouton d’appel, le tout lisible sur téléphone. Je m’occupe de tout, vous n’avez rien à installer.</p>
       <div class="cta">
         <a class="btn" href="#contact">Demander une maquette gratuite</a>
         <a class="btn ghost" href="#tarifs">Voir les tarifs</a>
       </div>
-      <p class="zone">Basé dans le Val-de-Marne · je me déplace dans toute l’Île-de-France.</p>
+      <p class="zone">Basé en Île-de-France · je me déplace chez vous.</p>
     </div>
   </div>
 </div>
@@ -161,7 +165,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
       <li>Un site adapté au téléphone, rapide à charger</li>
       <li>Horaires, adresse, plan et bouton « Appeler »</li>
       <li>Votre fiche Google configurée pour apparaître dans les recherches</li>
-      <li>Un nom de domaine en .fr à votre nom</li>
+      <li>Un nom de domaine en .fr à votre nom, avec le forfait mensuel</li>
       <li>Photos et textes préparés avec vous, sur place</li>
       <li>Vos modifications faites par moi, sans que vous touchiez à rien</li>
     </ul>
@@ -198,29 +202,43 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
   <div class="wrap">
     <header>
       <h2>Tarifs clairs</h2>
-      <p>Un prix de départ et un petit abonnement. Pas de frais cachés.</p>
+      <p>Un prix de départ et un forfait mensuel au choix. Pas de frais cachés.</p>
     </header>
     <div class="prices">
       <div class="price main">
-        <p class="eyebrow">Création du site</p>
-        <p class="amount">dès 300 € <small>une seule fois</small></p>
+        <p class="eyebrow">Prix de départ · création du site</p>
+        <p class="amount">dès 400 € <small>une seule fois</small></p>
         <ul>
-          <li>Site complet, adapté mobile</li>
+          <li>Site d’une page, adapté mobile</li>
+          <li>Page en plus : 50 € (simple) ou 100 € (travaillée)</li>
           <li>Fiche Google configurée</li>
-          <li>Nom de domaine .fr la première année</li>
+          <li>Le site est à vous : je vous remets ses fichiers</li>
+        </ul>
+      </div>
+      <p class="eyebrow" style="margin-top:12px">Ensuite, un forfait mensuel au choix</p>
+      <div class="forfaits">
+      <div class="price">
+        <p class="eyebrow">Forfait Essentiel</p>
+        <div class="amtrow"><p class="amount">20 € <small>par mois</small></p><span class="noeng">Sans engagement</span></div>
+        <ul>
+          <li>Hébergement et sécurité</li>
+          <li>3 types de modifications du site</li>
+          <li>Votre site internet en ligne, à votre nom</li>
+          <li>Nom de domaine .fr à votre nom</li>
         </ul>
       </div>
       <div class="price">
-        <p class="eyebrow">Suivi</p>
-        <p class="amount">15 € <small>par mois</small></p>
+        <p class="eyebrow">Forfait Pro</p>
+        <div class="amtrow"><p class="amount">35 € <small>par mois</small></p><span class="noeng">Sans engagement</span></div>
         <ul>
-          <li>Hébergement et sécurité</li>
-          <li>Modifications de textes, horaires, photos</li>
-          <li>Sans engagement</li>
+          <li>Tout ce qui est compris dans l’Essentiel</li>
+          <li>8 types de modifications du site (horaires, prix...)</li>
         </ul>
+      </div>
       </div>
     </div>
     <p class="note">Le prix exact dépend du nombre de pages. Je vous le donne avant de commencer, par écrit.</p>
+    <p class="note"><strong>Sans forfait mensuel</strong> : vous ne payez que la création. Le site est mis en ligne à une adresse gratuite (GitHub) et je vous envoie le lien. Vous gérez ensuite vous-même les modifications et l’achat de votre nom de domaine (une dizaine d’euros par an). Si vous avez besoin de moi pour une modification, elle est facturée à part.</p>
   </div>
 </section>
 
@@ -241,7 +259,15 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
     </details>
     <details>
       <summary>Et si je veux changer mes horaires ou mes photos ?</summary>
-      <p>Vous m’envoyez un message, je fais la modification. Elle est comprise dans le suivi mensuel.</p>
+      <p>Vous m’envoyez un message, je fais la modification. Elle est comprise dans votre forfait mensuel : 3 types de modifications avec l’Essentiel, 8 avec le Pro.</p>
+    </details>
+    <details>
+      <summary>Quelle différence entre Essentiel et Pro ?</summary>
+      <p>Les deux comprennent le site en ligne à votre nom, l’hébergement et la sécurité, sans engagement. Le Pro, à 35 € par mois, ajoute plus de modifications : 8 types au lieu de 3.</p>
+    </details>
+    <details>
+      <summary>Et si je ne prends pas de forfait mensuel ?</summary>
+      <p>Vous ne payez que la création du site. Il reste en ligne à une adresse gratuite (GitHub), je vous envoie le lien et vous gardez les fichiers. Le nom de domaine, les modifications et l’hébergement sont alors à votre charge : je vous explique comment acheter votre nom de domaine, et je peux faire une modification à la demande, facturée à part.</p>
     </details>
     <details>
       <summary>Je dois payer avant de voir quelque chose ?</summary>
@@ -269,7 +295,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
 
 <div class="wrap">
   <footer>
-    <span>B Studio · Val-de-Marne</span>
+    <span>B Studio · Île-de-France</span>
     <span>Sites web pour commerces en Île-de-France</span>
   </footer>
 </div>
@@ -292,5 +318,4 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
 })();
 </script>
 
-</body>
-</html>
+</body></html>
