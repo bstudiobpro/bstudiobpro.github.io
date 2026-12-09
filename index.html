@@ -95,7 +95,7 @@ section>.wrap>header p{color:var(--muted);max-width:40em}
 .step p{color:var(--muted);font-size:.98rem}
 
 .prices{display:grid;grid-template-columns:1fr;gap:20px}
-.forfaits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.forfaits{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .price{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--surface);min-width:0}
 .price.main{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 .price .amount{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.2rem);letter-spacing:-0.03em;margin-top:8px;line-height:1}
@@ -165,9 +165,9 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
       <li>Un site adapté au téléphone, rapide à charger</li>
       <li>Horaires, adresse, plan et bouton « Appeler »</li>
       <li>Votre fiche Google configurée pour apparaître dans les recherches</li>
-      <li>Un nom de domaine en .fr à votre nom, avec le forfait mensuel</li>
+      <li>Un nom de domaine en .fr à votre nom, avec l’abonnement</li>
       <li>Photos et textes préparés avec vous, sur place</li>
-      <li>Vos modifications faites par moi, sans que vous touchiez à rien</li>
+      <li>Un tableau tout simple pour changer vous-même vos prix et horaires depuis votre téléphone</li>
     </ul>
   </div>
 </section>
@@ -202,7 +202,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
   <div class="wrap">
     <header>
       <h2>Tarifs clairs</h2>
-      <p>Un prix de départ et un forfait mensuel au choix. Pas de frais cachés.</p>
+      <p>Un prix pour la création, puis un abonnement si vous le voulez. Pas de frais cachés.</p>
     </header>
     <div class="prices">
       <div class="price main">
@@ -210,35 +210,28 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
         <p class="amount">dès 400 € <small>une seule fois</small></p>
         <ul>
           <li>Site d’une page, adapté mobile</li>
-          <li>Page en plus : 50 € (simple) ou 100 € (travaillée)</li>
+          <li>Page en plus : 75 €</li>
+          <li>Votre tableau pour changer prix, plats et horaires vous-même</li>
           <li>Fiche Google configurée</li>
           <li>Le site est à vous : je vous remets ses fichiers</li>
         </ul>
       </div>
-      <p class="eyebrow" style="margin-top:12px">Ensuite, un forfait mensuel au choix</p>
+      <p class="eyebrow" style="margin-top:12px">Ensuite, si vous le voulez</p>
       <div class="forfaits">
       <div class="price">
-        <p class="eyebrow">Forfait Essentiel</p>
-        <div class="amtrow"><p class="amount">20 € <small>par mois</small></p><span class="noeng">Sans engagement</span></div>
+        <p class="eyebrow">Abonnement</p>
+        <div class="amtrow"><p class="amount">25 € <small>par mois</small></p><span class="noeng">Sans engagement</span></div>
         <ul>
+          <li>Nom de domaine .fr à votre nom, acheté et renouvelé par moi</li>
           <li>Hébergement et sécurité</li>
-          <li>3 types de modifications du site</li>
-          <li>Votre site internet en ligne, à votre nom</li>
-          <li>Nom de domaine .fr à votre nom</li>
-        </ul>
-      </div>
-      <div class="price">
-        <p class="eyebrow">Forfait Pro</p>
-        <div class="amtrow"><p class="amount">35 € <small>par mois</small></p><span class="noeng">Sans engagement</span></div>
-        <ul>
-          <li>Tout ce qui est compris dans l’Essentiel</li>
-          <li>8 types de modifications du site (horaires, prix...)</li>
+          <li>Réparation si quelque chose ne marche plus</li>
+          <li>Retouches comprises : photos, textes, nouveaux plats</li>
         </ul>
       </div>
       </div>
     </div>
     <p class="note">Le prix exact dépend du nombre de pages. Je vous le donne avant de commencer, par écrit.</p>
-    <p class="note"><strong>Sans forfait mensuel</strong> : vous ne payez que la création. Le site est mis en ligne à une adresse gratuite (GitHub) et je vous envoie le lien. Vous gérez ensuite vous-même les modifications et l’achat de votre nom de domaine (une dizaine d’euros par an). Si vous avez besoin de moi pour une modification, elle est facturée à part.</p>
+    <p class="note"><strong>Sans abonnement</strong> : vous ne payez que la création. Le site reste en ligne à une adresse gratuite (GitHub) et je vous envoie le lien. Vos prix et horaires, vous les changez toujours vous-même dans votre tableau. Le nom de domaine, vous l’achetez vous-même (une dizaine d’euros par an). Une modification ou une réparation faite par moi : 10 €.</p>
   </div>
 </section>
 
@@ -259,15 +252,15 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
     </details>
     <details>
       <summary>Et si je veux changer mes horaires ou mes photos ?</summary>
-      <p>Vous m’envoyez un message, je fais la modification. Elle est comprise dans votre forfait mensuel : 3 types de modifications avec l’Essentiel, 8 avec le Pro.</p>
+      <p>Vos prix, vos plats et vos horaires, vous les changez vous-même dans votre tableau, depuis votre téléphone : le site se met à jour tout seul. Pour le reste (photos, textes), vous m’envoyez un message : c’est compris dans l’abonnement, sinon c’est 10 € la modification.</p>
     </details>
     <details>
-      <summary>Quelle différence entre Essentiel et Pro ?</summary>
-      <p>Les deux comprennent le site en ligne à votre nom, l’hébergement et la sécurité, sans engagement. Le Pro, à 35 € par mois, ajoute plus de modifications : 8 types au lieu de 3.</p>
+      <summary>Le tableau, c’est compliqué ?</summary>
+      <p>Non. C’est un tableau Google, comme une feuille Excel sur votre téléphone. Vous changez un prix, le site affiche le nouveau prix. Et si le tableau ne répond pas un jour, votre site reste en ligne avec la carte que j’y ai mise.</p>
     </details>
     <details>
-      <summary>Et si je ne prends pas de forfait mensuel ?</summary>
-      <p>Vous ne payez que la création du site. Il reste en ligne à une adresse gratuite (GitHub), je vous envoie le lien et vous gardez les fichiers. Le nom de domaine, les modifications et l’hébergement sont alors à votre charge : je vous explique comment acheter votre nom de domaine, et je peux faire une modification à la demande, facturée à part.</p>
+      <summary>Et si je ne prends pas l’abonnement ?</summary>
+      <p>Vous ne payez que la création du site. Il reste en ligne à une adresse gratuite (GitHub), je vous envoie le lien et vous gardez les fichiers. Vos prix et horaires, vous les changez dans votre tableau. Le nom de domaine est à votre charge : je vous explique comment l’acheter. Et si vous avez besoin de moi pour une modification ou une réparation, c’est 10 €.</p>
     </details>
     <details>
       <summary>Je dois payer avant de voir quelque chose ?</summary>
