@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F4FD8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url(/fonts/instrument-sans.woff2) format("woff2")}
+:root{--bg:#F3F5F8;--surface:#FFFFFF;--fg:#101A2B;--muted:#55627A;--line:#D8DEE8;--accent:#1F4FD8;--accent-fg:#FFFFFF;
+--font-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--font-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#0C121D;--surface:#141C2B;--fg:#EAF0FA;--muted:#9AA8C0;--line:#243046;--accent:#7C99FF;--accent-fg:#0C121D;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:760px;margin:0 auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
+.logo{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:-0.03em;text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:10px}
+.logo i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-style:normal;font-size:1.05rem}
+h1,h2{font-family:var(--font-display);line-height:1.1;letter-spacing:-0.02em;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;margin:40px 0 16px}
+h2{font-size:1.3rem;font-weight:700;margin:36px 0 8px}
+p,li{color:var(--muted)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font:600 1rem var(--font-body);text-decoration:none;background:var(--accent);color:var(--accent-fg)}
+footer{margin-top:56px;padding-block:32px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+<meta name="robots" content="noindex">
+<title>Page introuvable · B Studio</title>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="logo" href="/"><i>B</i>B Studio</a></header>
+  <main>
+    <p style="font-family:var(--font-display);font-weight:800;font-size:clamp(4rem,18vw,8rem);line-height:1;margin:48px 0 0;color:var(--accent)">404</p>
+    <h1 style="margin-top:12px">Cette page n’existe pas.</h1>
+    <p>Le lien est peut-être ancien ou mal copié. Tout ce qu’il faut savoir sur B Studio est sur la page d’accueil.</p>
+    <p style="margin-top:28px"><a class="btn" href="/">Retour à l’accueil</a></p>
+  </main>
+  <footer>B Studio · Sites web pour commerces en Île-de-France</footer>
+</div>
+</body>
+</html>
