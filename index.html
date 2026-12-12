@@ -2,246 +2,425 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="B Studio crée le site web et la fiche Google Maps des commerces locaux en Île-de-France. Maquette gratuite, création dès 400 €, payable après validation.">
-<title>B Studio · Sites web pour commerces en Île-de-France</title>
-<link rel="canonical" href="https://bstudioweb.fr/">
-<meta name="theme-color" content="#1F4FD8">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="B Studio">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="B Studio crée le site web des commerces locaux en Île-de-France : site mobile, fiche Google Maps, prix et horaires modifiables par vous.">
+<meta name="theme-color" content="#07080D">
+<meta property="og:title" content="B Studio · Sites web pour commerces locaux">
+<meta property="og:description" content="Votre site, votre fiche Google Maps, vos prix modifiables depuis votre téléphone. Dès 400 €.">
 <meta property="og:url" content="https://bstudioweb.fr/">
-<meta property="og:title" content="B Studio · Sites web pour commerces en Île-de-France">
-<meta property="og:description" content="Le site web et la fiche Google Maps de votre commerce. Maquette gratuite, payable après validation.">
-<meta property="og:image" content="https://bstudioweb.fr/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="B Studio, sites web pour commerces locaux en Île-de-France">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "B Studio",
-  "description": "Création de sites web et de fiches Google Maps pour les commerces locaux en Île-de-France.",
-  "url": "https://bstudioweb.fr/",
-  "logo": "https://bstudioweb.fr/apple-touch-icon.png",
-  "image": "https://bstudioweb.fr/og.png",
-  "telephone": "+33766768655",
-  "email": "bstudio.bpro@gmail.com",
-  "areaServed": {"@type": "AdministrativeArea", "name": "Île-de-France"},
-  "priceRange": "€€",
-  "knowsLanguage": "fr"
-}
-</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234F7BFF'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='38' text-anchor='middle' fill='%2307080D'%3EB%3C/text%3E%3C/svg%3E">
+<title>B Studio</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:100%;font-display:swap;src:url(/fonts/bricolage-grotesque.woff2) format("woff2")}
-@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:100%;font-display:swap;src:url(/fonts/instrument-sans.woff2) format("woff2")}
-/* Concept : une enseigne de quartier. Fond neutre bleuté, un seul bleu d'accent, le mockup de fiche Google en vedette. */
+/* Concept : le site se construit sous vos yeux. Nuit profonde, un seul bleu électrique qui éclaire, le téléphone en héros. */
 :root{
-  --bg:#F3F5F8;
-  --surface:#FFFFFF;
-  --fg:#101A2B;
-  --muted:#55627A;
-  --line:#D8DEE8;
-  --accent:#1F4FD8;
-  --accent-fg:#FFFFFF;
-  --accent-soft:#E2E9FB;
-  --ok:#16794C;
-  --font-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --font-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0C121D;--surface:#141C2B;--fg:#EAF0FA;--muted:#9AA8C0;--line:#243046;
-    --accent:#7C99FF;--accent-fg:#0C121D;--accent-soft:#1B2745;--ok:#4FC38A;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0C121D;--surface:#141C2B;--fg:#EAF0FA;--muted:#9AA8C0;--line:#243046;
-  --accent:#7C99FF;--accent-fg:#0C121D;--accent-soft:#1B2745;--ok:#4FC38A;
+  --ink:#07080D;--panel:#0F121B;--panel2:#151927;--line:rgba(255,255,255,.09);
+  --fg:#F3F1EC;--muted:#A3A9BA;--blue:#4F7BFF;--glow:#8EA9FF;--warm:#FFB45E;--ok:#4FD08F;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{
-  background:var(--bg);color:var(--fg);
-  font-family:var(--font-body);font-size:17px;line-height:1.55;
-  padding-block:0;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-}
-.wrap{max-width:1040px;margin:0 auto}
-h1,h2,h3{font-family:var(--font-display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-0.02em}
-h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800}
-h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800}
-h3{font-size:1.2rem;font-weight:600;letter-spacing:-0.01em}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--fg);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
+.eyebrow{font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--glow)}
+.muted{color:var(--muted)}
 
-header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;flex-wrap:wrap}
-.logo{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:-0.03em;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
-.logo i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-style:normal;font-size:1.05rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:600 1rem var(--font-body);text-decoration:none;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-fg);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
-.btn:hover{filter:brightness(1.06)}
+/* lumière qui suit le curseur + grain */
+.light{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px circle at var(--lx,70%) var(--ly,20%),rgba(79,123,255,.16),transparent 60%)}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header.top,footer{position:relative;z-index:1}
 
-.hero{display:grid;grid-template-columns:1fr;gap:48px;align-items:center;padding-block:48px 72px}
-.hero p.lead{margin-top:20px;font-size:1.2rem;color:var(--muted);max-width:34em}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .zone{margin-top:18px;font-size:.95rem;color:var(--muted)}
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:14px;font:600 1rem var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.main{background:var(--blue);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 10px 30px -8px rgba(79,123,255,.7)}
+.btn.main:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 16px 40px -8px rgba(79,123,255,.9)}
+.btn.ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--fg)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:18px;height:18px}
 
-/* mockup fiche Google */
-.phone{position:relative;max-width:360px;width:100%;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:0 18px 40px -22px rgba(16,26,43,.35)}
-.phone .tag{position:absolute;top:-12px;right:18px;background:var(--accent-soft);color:var(--accent);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
-.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:.9rem;color:var(--muted)}
-.result{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.result .url{font-size:.78rem;color:var(--muted)}
-.result .title{font-family:var(--font-display);font-weight:600;font-size:1.15rem;color:var(--accent);margin-top:2px}
-.result .meta{font-size:.88rem;color:var(--muted);margin-top:4px}
-.result .meta b{color:var(--ok);font-weight:600}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.actions span{text-align:center;font-size:.8rem;font-weight:600;padding:9px 4px;border:1px solid var(--line);border-radius:10px}
-.actions span:first-child{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.ghostrow{margin-top:14px;display:grid;gap:8px}
-.ghostrow div{height:10px;border-radius:6px;background:var(--line)}
-.ghostrow div:nth-child(2){width:78%}
-.ghostrow div:nth-child(3){width:55%}
+/* en-tête */
+header.top{position:fixed;top:0;left:0;right:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,8,13,.6);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.logo{min-height:44px;font:800 1.3rem var(--display);letter-spacing:-.03em;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.logo i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--blue);color:var(--ink);font-style:normal;box-shadow:0 0 22px rgba(79,123,255,.6)}
+header.top nav{display:flex;gap:6px;align-items:center}
+header.top nav a.lk{padding:10px 12px;text-decoration:none;color:var(--muted);font-weight:500;border-radius:10px}
+header.top nav a.lk:hover{color:var(--fg)}
+header.top .btn{min-height:44px;padding:0 16px}
 
-section{padding-block:56px;border-top:1px solid var(--line)}
-section>.wrap>header{margin-bottom:32px;display:grid;gap:10px}
-section>.wrap>header p{color:var(--muted);max-width:40em}
+/* ===== HISTOIRE AU SCROLL ===== */
+.story{position:relative;z-index:0;isolation:isolate;height:620vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:1160px;margin:0 auto;padding:66px max(20px,env(safe-area-inset-left)) 0}
+.texts{position:relative;min-height:400px}
+.txt{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;pointer-events:none}
+.txt{transition:opacity .2s,transform .2s}
+.txt.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .45s .15s,transform .45s .15s}
+.txt h1{font-size:clamp(2.5rem,5.6vw,4.6rem);font-weight:800}
+.txt h1 em{font-style:normal;color:transparent;background:linear-gradient(100deg,var(--glow),#fff 60%);-webkit-background-clip:text;background-clip:text}
+.txt h2{font-size:clamp(2rem,4.2vw,3.4rem);font-weight:800;margin-top:12px}
+.txt p.lead{margin-top:18px;font-size:1.15rem;color:var(--muted);max-width:30em}
+.txt .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.txt .num{font:700 1rem var(--display);color:var(--glow);letter-spacing:.06em}
+.hint{margin-top:26px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem}
+.hint span{width:22px;height:34px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
+.hint span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--fg);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(10px);opacity:0}}
+.progress{position:absolute;left:0;bottom:-70px;display:flex;gap:8px}
+.progress i{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background .3s,width .3s}
+.progress i.on{background:var(--blue);width:44px;box-shadow:0 0 12px var(--blue)}
 
-.inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px}
-.inc li{display:flex;gap:12px;align-items:flex-start;padding-block:10px;border-bottom:1px solid var(--line)}
-.inc li::before{content:"";flex:none;width:9px;height:9px;margin-top:.55em;border-radius:50%;background:var(--accent)}
+.scene{position:relative;height:100%;display:grid;place-items:center;perspective:1400px}
+.halo{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(79,123,255,.35),transparent 65%);filter:blur(20px)}
+.phone{--rx:0deg;--ry:0deg;position:relative;width:290px;height:590px;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));will-change:transform}
+.body{position:absolute;inset:0;border-radius:44px;background:linear-gradient(145deg,#2A2F3F,#0E1018 55%);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 50px 80px -30px rgba(0,0,0,.8),0 0 60px -10px rgba(79,123,255,.35);transform-style:preserve-3d}
+.screen{position:absolute;inset:10px;border-radius:35px;background:#0B0B0F;transform-style:preserve-3d}
+.glare{position:absolute;inset:10px;border-radius:35px;pointer-events:none;background:linear-gradient(var(--ga,120deg),rgba(255,255,255,.16),transparent 40%);transform:translateZ(1px)}
+.notch{position:absolute;top:18px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000;transform:translateZ(2px);z-index:3}
+.band{position:absolute;left:0;right:0;transition:box-shadow .4s,filter .4s,outline-color .4s;outline:1.5px solid transparent;outline-offset:-1px}
+.phone.x .band{filter:brightness(.6);opacity:.35}
+.phone.x .band.on{opacity:1}
+.phone.x .band.on{filter:none;outline-color:var(--glow);box-shadow:0 0 40px rgba(79,123,255,.55)}
+/* le mini-site du commerce fictif */
+.b0{top:0;height:228px;border-radius:35px 35px 0 0;overflow:hidden;background:
+ radial-gradient(120% 80% at 80% 10%,rgba(255,180,94,.55),transparent 55%),
+ radial-gradient(90% 70% at 10% 100%,rgba(255,90,60,.45),transparent 60%),#1B0F0A}
+.b0 .nav{display:flex;justify-content:space-between;align-items:center;padding:50px 18px 0;font:800 1rem var(--display);color:#FFE7CC}
+.b0 .nav small{font:600 .62rem var(--body);background:var(--ok);color:#06210F;padding:3px 8px;border-radius:99px;letter-spacing:.04em}
+.b0 .ttl{position:absolute;left:18px;right:18px;bottom:20px}
+.b0 .ttl b{display:block;font:800 1.75rem/1 var(--display);color:#fff;letter-spacing:-.03em}
+.b0 .ttl span{display:block;margin-top:6px;font-size:.78rem;color:#FFD9B0}
+.b0 svg{position:absolute;right:-8px;top:78px;width:150px;opacity:.95}
+.b1{top:228px;height:96px;background:#14100E;padding:14px 18px;color:#EADBCB;font-size:.78rem}
+.b1 b{display:block;font:700 .95rem var(--display);color:#fff}
+.b1 .row{display:flex;justify-content:space-between;margin-top:6px}
+.b2{top:324px;height:168px;background:#100D0C;padding:12px 18px}
+.b2 .h{font:700 .7rem var(--body);letter-spacing:.14em;color:var(--warm);text-transform:uppercase}
+.b2 .it{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:.85rem;color:#F4E9DD}
+.b2 .it b{font:700 .9rem var(--display);color:#fff;transition:color .3s}
+.b2 .it b.flash{color:var(--warm)}
+.b3{top:492px;bottom:0;height:auto;border-radius:0 0 35px 35px;background:#100D0C;padding:8px 14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.b3 span{display:grid;place-items:center;height:40px;border-radius:12px;font:700 .78rem var(--body);background:#2A1E16;color:#FFE1C0}
+.b3 span:first-child{background:var(--warm);color:#2A1300}
+/* fiche Google qui arrive à l'étape 5 */
+.gcard{position:absolute;right:-60px;top:110px;width:250px;padding:14px;border-radius:18px;background:#fff;color:#202124;font-size:.78rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 50px rgba(79,123,255,.4);opacity:0;transform:translate3d(60px,0,140px) rotateY(-18deg);transition:opacity .6s,transform .6s}
+.gcard.on{opacity:1;transform:translate3d(0,0,160px) rotateY(-8deg)}
+.gcard .g{font:700 .7rem var(--body);color:#5F6368;display:flex;gap:6px;align-items:center}
+.gcard b{display:block;font:600 1.05rem var(--body);margin-top:6px}
+.gcard .st{color:#E37400;margin-top:2px}
+.gcard .op{color:#188038;font-weight:600;margin-top:4px}
+.gcard .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.gcard .acts span{text-align:center;padding:7px 0;border-radius:99px;border:1px solid #DADCE0;color:#1A73E8;font-weight:600;font-size:.7rem}
+.gcard .acts span:first-child{background:#1A73E8;color:#fff;border-color:#1A73E8}
+.floor{position:absolute;bottom:4%;width:300px;height:60px;border-radius:50%;background:radial-gradient(rgba(79,123,255,.35),transparent 70%);filter:blur(10px)}
 
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
-.step .day{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.step h3{margin:8px 0 8px}
-.step p{color:var(--muted);font-size:.98rem}
+/* ===== sections ===== */
+section{position:relative;padding-block:110px}
+.sh{max-width:760px;margin-bottom:48px}
+.sh h2{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800;margin-top:12px}
+.sh p{margin-top:16px;font-size:1.12rem;color:var(--muted)}
 
-.prices{display:grid;grid-template-columns:1fr;gap:20px}
-.forfaits{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.price{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--surface);min-width:0}
-.price.main{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.price .amount{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.2rem);letter-spacing:-0.03em;margin-top:8px;line-height:1}
-.price .amount small{font-size:1rem;font-weight:600;letter-spacing:0}
-.price ul{margin:18px 0 0;padding-left:1.1em;display:grid;gap:6px;font-size:.98rem}
-.price:not(.main) ul{color:var(--muted)}
-.price .eyebrow{color:inherit;opacity:.8}
-.amtrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-top:8px}
-.amtrow .amount{margin-top:0}
-.noeng{font-size:.9rem;font-weight:600;color:var(--muted)}
-.note{margin-top:18px;color:var(--muted);font-size:.95rem}
+/* avant / après */
+.ba{position:relative;max-width:900px;margin:0 auto;aspect-ratio:16/10;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--panel);user-select:none;touch-action:pan-y;--p:50%}
+.ba .side{position:absolute;inset:0;display:grid;place-items:center}
+.ba .after{clip-path:inset(0 0 0 var(--p))}
+.ba .lab{position:absolute;top:18px;font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.ba .before .lab{left:18px;color:var(--muted)}
+.ba .after .lab{right:18px;color:var(--glow)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 20px var(--blue)}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);font-size:1.2rem;box-shadow:0 0 30px rgba(79,123,255,.7)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.bare{width:min(78%,380px);background:#fff;color:#202124;border-radius:14px;padding:16px;font-size:.85rem;filter:grayscale(.3)}
+.bare b{display:block;font-size:1.1rem;font-weight:600}
+.bare .q{color:#70757A;margin-top:4px}
+.bare .none{margin-top:12px;padding:10px;border-radius:10px;background:#F1F3F4;color:#70757A;font-size:.78rem}
+.rich{width:min(86%,520px);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 60px rgba(255,180,94,.25)}
+.rich .top{height:150px;padding:18px;position:relative;background:radial-gradient(120% 90% at 85% 0%,rgba(255,180,94,.6),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(255,90,60,.5),transparent 60%),#1B0F0A}
+.rich .top b{position:absolute;left:18px;bottom:16px;font:800 1.7rem/1 var(--display);letter-spacing:-.03em}
+.rich .top small{position:absolute;right:16px;top:16px;font-weight:600;font-size:.7rem;background:var(--ok);color:#06210F;padding:3px 9px;border-radius:99px}
+.rich .bot{background:#120E0C;padding:14px 18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.rich .bot span{text-align:center;padding:10px 0;border-radius:10px;background:#2A1E16;color:#FFE1C0;font-weight:700;font-size:.78rem}
+.rich .bot span:first-child{background:var(--warm);color:#2A1300}
+.bacap{text-align:center;margin-top:16px;color:var(--muted);font-size:.95rem}
 
-details{border-bottom:1px solid var(--line);padding-block:16px}
-summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+/* démo du tableau */
+.demo{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.sheet{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;color:#202124;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.sheet .bar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#F8F9FA;border-bottom:1px solid #E0E0E0;font-size:.88rem;font-weight:600}
+.sheet .bar i{width:22px;height:22px;border-radius:5px;background:#0F9D58;display:grid;place-items:center;color:#fff;font-style:normal;font-size:.7rem}
+.sheet table{width:100%;border-collapse:collapse;font-size:.92rem}
+.sheet th{background:#F1F3F4;color:#5F6368;font-weight:600;font-size:.75rem;text-align:left;padding:8px 12px;border-bottom:1px solid #E0E0E0}
+.sheet td{border-bottom:1px solid #EEE;padding:0}
+.sheet td.l{padding:12px}
+.sheet input{width:100%;min-height:46px;border:0;padding:0 12px;font:600 .95rem var(--body);color:#1A73E8;background:#FFFDF2}
+.sheet input:focus{outline:2px solid #1A73E8;outline-offset:-2px;background:#fff}
+.sheet .tip{padding:12px 16px;font-size:.8rem;color:#5F6368;background:#F8F9FA}
+.mini{position:relative;width:260px;margin:0 auto;border-radius:36px;padding:10px;background:linear-gradient(145deg,#2A2F3F,#0E1018 55%);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 40px 70px -30px rgba(0,0,0,.8),0 0 60px -10px rgba(79,123,255,.4)}
+.mini .scr{border-radius:28px;overflow:hidden;background:#100D0C}
+.mini .b0{position:relative;height:150px;border-radius:0}
+.mini .b0 .nav{padding-top:22px}
+.mini .b1,.mini .b2{position:relative;top:auto;height:auto}
+.mini .b2{padding-bottom:18px}
+.sync{position:absolute;top:-14px;left:50%;transform:translateX(-50%) scale(.9);opacity:0;white-space:nowrap;padding:6px 12px;border-radius:99px;background:var(--ok);color:#06210F;font-weight:700;font-size:.75rem;transition:opacity .3s,transform .3s}
+.sync.on{opacity:1;transform:translateX(-50%) scale(1)}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{position:relative;padding:28px;border-radius:22px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);min-width:0}
+.step .n{font:800 3.4rem/1 var(--display);color:transparent;-webkit-text-stroke:1.5px rgba(142,169,255,.6)}
+.step h3{font-size:1.3rem;margin-top:16px}
+.step p{margin-top:10px;color:var(--muted)}
+
+/* tarifs */
+.spot{position:relative;border-radius:26px;border:1px solid var(--line);background:var(--panel);overflow:hidden;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(79,123,255,.22),transparent 60%)}
+.spot:hover::before{opacity:1}
+.prices{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.price{padding:36px;min-width:0}
+.price.hero{border-color:rgba(142,169,255,.45);box-shadow:0 0 0 1px rgba(142,169,255,.15) inset,0 30px 80px -30px rgba(79,123,255,.55)}
+.amount{font:800 clamp(4rem,10vw,7rem)/.9 var(--display);letter-spacing:-.05em;margin-top:14px}
+.amount small{white-space:nowrap;font:600 1rem var(--body);letter-spacing:0;color:var(--muted);margin-left:8px}
+.price ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.price li{display:flex;gap:12px;align-items:flex-start}
+.price li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 0 12px rgba(79,123,255,.6)}
+.price .opt{font:800 3.2rem/.9 var(--display);letter-spacing:-.04em;margin-top:14px}
+.price .opt small{font:600 .95rem var(--body);letter-spacing:0;color:var(--muted)}
+.tagline{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:99px;background:rgba(79,203,143,.12);color:var(--ok);font-weight:600;font-size:.85rem}
+.price.side li{color:var(--muted)}
+.notes{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.notes > div{padding:22px 26px;border-radius:20px;border:1px solid var(--line);color:var(--muted);font-size:.97rem}
+.notes b{color:var(--fg)}
+
+/* FAQ */
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line);padding-block:20px}
+summary{cursor:pointer;font:600 1.12rem var(--body);list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--accent)}
-details[open] summary::after{content:"–"}
-details p{margin-top:10px;color:var(--muted);max-width:42em}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);color:var(--glow);font-size:1.2rem;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--muted);max-width:44em}
 
-.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
-.mailbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
-.mailbox .addr{display:block;margin-top:8px;font-family:var(--font-display);font-weight:600;font-size:clamp(1.05rem,3.4vw,1.35rem);overflow-wrap:anywhere;user-select:all}
-.mailbox .btn{margin-top:16px}
-footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* contact */
+.contact{padding:56px;text-align:center}
+.contact h2{font-size:clamp(2.2rem,5vw,4rem)}
+.contact p{margin:16px auto 0;color:var(--muted);max-width:34em}
+.contact .tel{display:inline-block;min-height:44px;margin-top:30px;font:800 clamp(2rem,6vw,3.6rem)/1 var(--display);letter-spacing:-.03em;text-decoration:none;color:#fff;text-shadow:0 0 30px rgba(79,123,255,.7)}
+.contact .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.contact .mail{margin-top:18px;font-size:.95rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:30px 110px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media (max-width:820px){
-  .hero,.prices,.contact,.forfaits{grid-template-columns:1fr}
-  .hero{gap:40px;padding-block:28px 56px}
+/* barre d'action collante sur mobile */
+.dock{display:none}
+
+@media (max-width:860px){
+  header.top nav a.lk{display:none}
+  .story{height:560vh}
+  .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;align-items:start;padding-top:84px}
+  .texts{min-height:255px}
+  .txt[data-s="0"] p.lead,.txt[data-s="0"] .btn.ghost{display:none}
+  .scene{overflow:visible}
+  .txt h1{font-size:2.25rem}
+  .txt h2{font-size:1.9rem;margin-top:8px}
+  .txt p.lead{font-size:1rem;margin-top:12px}
+  .txt .cta{margin-top:18px}
+  .hint,.progress{display:none}
+  .scene{align-self:stretch;margin-bottom:100px}
+  .scene{display:block;position:relative}
+  .phone{position:absolute;left:50%;top:10px;margin-left:-145px;transform-origin:50% 0;transform:scale(var(--ms,.55)) rotateX(var(--rx)) rotateY(var(--ry))}
+  .halo{left:50%;top:0;margin-left:-170px}
+  .floor{display:none}
+  .halo{width:340px;height:340px}
+  .gcard{right:-30px}
+  .demo,.prices,.notes{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
-  .inc{grid-template-columns:1fr}
+  section{padding-block:80px}
+  .price{padding:26px}
+  .contact{padding:36px 22px}
+  .ba{aspect-ratio:1/1}
+  .bare,.rich{width:88%}
+  .rich .top{height:170px}
+  .dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:rgba(7,8,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .dock .btn{min-height:48px;padding:0 10px}
 }
-@media (prefers-reduced-motion:no-preference){
-  .btn{transition:filter .15s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .txt,.gcard,.band,.btn{transition:none}
+  .hint span::after{animation:none}
 }
 </style>
-
 </head>
 <body>
+<div class="light" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
-<div class="wrap">
-  <header class="top">
-    <a class="logo" href="#haut" id="haut"><i>B</i>B Studio</a>
-    <a class="btn ghost" href="#contact">Me contacter</a>
-  </header>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#haut"><i>B</i>B Studio</a>
+    <nav>
+      <a class="lk" href="#tableau">Le tableau</a>
+      <a class="lk" href="#tarifs">Tarifs</a>
+      <a class="lk" href="#faq">Questions</a>
+      <a class="btn main" href="#contact">Maquette gratuite</a>
+    </nav>
+  </div>
+</header>
 
-  <div class="hero">
-    <div>
-      <p class="eyebrow">Sites web pour commerces locaux</p>
-      <h1 style="margin-top:14px">Quand on cherche votre commerce, il faut qu’on vous trouve.</h1>
-      <p class="lead">Je crée le site de votre boutique, de votre salon ou de votre restaurant : horaires, adresse, bouton d’appel, le tout lisible sur téléphone. Je m’occupe de tout, vous n’avez rien à installer.</p>
-      <div class="cta">
-        <a class="btn" href="#contact">Demander une maquette gratuite</a>
-        <a class="btn ghost" href="#tarifs">Voir les tarifs</a>
+<main id="haut">
+<!-- Le site d'un commerce se construit, couche par couche, au scroll -->
+<div class="story" id="story">
+  <div class="stage">
+    <div class="texts" aria-live="polite">
+      <div class="txt on" data-s="0">
+        <p class="eyebrow">Sites web pour commerces locaux · Île-de-France</p>
+        <h1 style="margin-top:14px">Quand on vous cherche, <em>on vous trouve.</em></h1>
+        <p class="lead">Je crée le site de votre restaurant, de votre salon ou de votre boutique : pensé pour le téléphone, relié à votre fiche Google Maps, et vos prix modifiables par vous-même.</p>
+        <div class="cta">
+          <a class="btn main" href="#contact">Demander une maquette gratuite</a>
+          <a class="btn ghost" href="#tarifs">Dès 400 €</a>
+        </div>
+        <div class="hint"><span></span>Faites défiler : votre site se construit</div>
       </div>
-      <p class="zone">Basé en Île-de-France · je me déplace chez vous.</p>
+      <div class="txt" data-s="1"><p class="num">01 / 05</p><h2>Votre vitrine</h2><p class="lead">Votre nom, votre ambiance, vos produits. Le client vous reconnaît dès la première seconde.</p></div>
+      <div class="txt" data-s="2"><p class="num">02 / 05</p><h2>Horaires et adresse</h2><p class="lead">Toujours à jour, avec l’itinéraire en un geste. Plus personne ne trouve porte close.</p></div>
+      <div class="txt" data-s="3"><p class="num">03 / 05</p><h2>Votre carte, vos prix</h2><p class="lead">Vous les modifiez vous-même depuis votre téléphone, grâce au tableau de gestion. Le site suit automatiquement.</p></div>
+      <div class="txt" data-s="4"><p class="num">04 / 05</p><h2>Un bouton pour appeler</h2><p class="lead">Appeler, commander, venir : le client passe à l’action sans chercher.</p></div>
+      <div class="txt" data-s="5"><p class="num">05 / 05</p><h2>Votre fiche Google Maps</h2><p class="lead">Créée et optimisée pour apparaître quand on cherche un commerce comme le vôtre dans votre quartier.</p></div>
+      <div class="txt" data-s="6"><p class="eyebrow">Le résultat</p><h2>Un site complet, prêt en quelques jours.</h2><p class="lead">Et vous ne payez qu’après avoir validé la maquette.</p><div class="cta"><a class="btn main" href="#contact">Je veux ma maquette</a></div></div>
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="floor"></div>
+      <div class="phone" id="phone">
+        <div class="body">
+          <div class="screen">
+            <div class="band b0" data-b="1">
+              <div class="nav">Le Comptoir <small>OUVERT</small></div>
+              <svg viewBox="0 0 160 120"><defs><linearGradient id="bun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC277"/><stop offset="1" stop-color="#C8741F"/></linearGradient></defs><path d="M18 58c0-28 28-44 62-44s62 16 62 44z" fill="url(#bun)"/><g fill="#FFF3D6" opacity=".9"><ellipse cx="60" cy="34" rx="3" ry="1.6"/><ellipse cx="84" cy="26" rx="3" ry="1.6"/><ellipse cx="104" cy="38" rx="3" ry="1.6"/><ellipse cx="74" cy="44" rx="3" ry="1.6"/></g><path d="M12 62q16 10 34 2t34 4 34-2 34 2v6H12z" fill="#5FBF3F"/><rect x="16" y="68" width="128" height="10" rx="4" fill="#FFD23F"/><rect x="14" y="76" width="132" height="16" rx="8" fill="#6B3415"/><path d="M18 92h124c0 14-26 20-62 20s-62-6-62-20z" fill="url(#bun)"/></svg>
+              <div class="ttl"><b>Smash burgers<br>&amp; tacos</b><span>Fait maison · 100 % halal</span></div>
+            </div>
+            <div class="band b1" data-b="2"><b>Aujourd’hui · 11h30 – 23h00</b><div class="row"><span>12 rue de la Gare</span><span style="color:var(--warm)">Itinéraire →</span></div></div>
+            <div class="band b2" data-b="3">
+              <div class="h">La carte</div>
+              <div class="it"><span>Smash classique</span><b data-p="0">8,50 €</b></div>
+              <div class="it"><span>Tacos poulet</span><b data-p="1">7,90 €</b></div>
+              <div class="it"><span>Menu étudiant</span><b data-p="2">9,00 €</b></div>
+            </div>
+            <div class="band b3" data-b="4"><span>Appeler</span><span>Commander</span></div>
+            <div class="notch"></div>
+          </div>
+          <div class="glare"></div>
+        </div>
+        <div class="gcard" id="gcard">
+          <div class="g"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>Google Maps</div>
+          <b>Le Comptoir</b>
+          <div class="st">4,8 ★★★★★ <span style="color:#70757A">(126 avis)</span></div>
+          <div class="op">Ouvert · Ferme à 23:00</div>
+          <div class="acts"><span>Appeler</span><span>Itinéraire</span><span>Site web</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
+<!-- Avant / après -->
 <section>
   <div class="wrap">
-    <header>
-      <h2>Ce que vous recevez</h2>
-      <p>Un site simple et propre, pensé pour les clients qui vous cherchent depuis leur téléphone.</p>
-    </header>
-    <ul class="inc">
-      <li>Un site adapté au téléphone, rapide à charger</li>
-      <li>Horaires, adresse, plan et bouton « Appeler »</li>
-      <li>Votre fiche Google Maps créée et optimisée pour être visible dans votre quartier</li>
-      <li>Un nom de domaine en .fr à votre nom, avec l’abonnement</li>
-      <li>Photos et textes préparés avec vous, sur place</li>
-      <li>Un tableau de gestion pour modifier vos prix et horaires depuis votre téléphone</li>
-    </ul>
+    <div class="sh">
+      <p class="eyebrow">Avant · après</p>
+      <h2>Ce que voit votre client, aujourd’hui et demain.</h2>
+      <p>Faites glisser la barre.</p>
+    </div>
+    <div class="ba" id="ba">
+      <div class="side before">
+        <span class="lab">Aujourd’hui</span>
+        <div class="bare"><b>Le Comptoir</b><div class="q">Restauration rapide</div><div class="none">Aucun site web · Horaires non renseignés · 3 photos floues</div></div>
+      </div>
+      <div class="side after">
+        <span class="lab">Avec B Studio</span>
+        <div class="rich"><div class="top"><small>OUVERT</small><b>Le Comptoir</b></div><div class="bot"><span>Appeler</span><span>Itinéraire</span><span>La carte</span></div></div>
+      </div>
+      <div class="handle"></div>
+      <input type="range" min="3" max="97" value="50" aria-label="Comparer avant et après">
+    </div>
+    <p class="bacap">Exemple d’un commerce fictif. Vos maquettes sont toujours originales, jamais un modèle recopié.</p>
   </div>
 </section>
 
-<section>
+<!-- Démo du tableau -->
+<section id="tableau">
   <div class="wrap">
-    <header>
-      <h2>Comment ça se passe</h2>
-      <p>Pas de formulaire, pas de rendez-vous visio. Je viens à vous.</p>
-    </header>
-    <div class="steps">
-      <div class="step">
-        <div class="day">Étape 1</div>
-        <h3>Je passe vous voir</h3>
-        <p>On discute 15 minutes de votre commerce. Je prends vos horaires et quelques photos.</p>
+    <div class="sh">
+      <p class="eyebrow">Le tableau de gestion</p>
+      <h2>Vous changez un prix. Le site suit.</h2>
+      <p>Essayez : modifiez un prix ou vos horaires dans le tableau, le téléphone se met à jour en direct. C’est exactement ce que vous ferez, depuis votre téléphone, sans m’appeler.</p>
+    </div>
+    <div class="demo">
+      <div class="sheet">
+        <div class="bar"><i>▦</i>Le Comptoir – Carte et horaires</div>
+        <table>
+          <thead><tr><th>Produit</th><th style="width:42%">Prix</th></tr></thead>
+          <tbody>
+            <tr><td class="l">Smash classique</td><td><input data-i="0" value="8,50 €" inputmode="decimal" aria-label="Prix du smash classique"></td></tr>
+            <tr><td class="l">Tacos poulet</td><td><input data-i="1" value="7,90 €" inputmode="decimal" aria-label="Prix des tacos poulet"></td></tr>
+            <tr><td class="l">Menu étudiant</td><td><input data-i="2" value="9,00 €" inputmode="decimal" aria-label="Prix du menu étudiant"></td></tr>
+            <tr><td class="l">Horaires du jour</td><td><input data-h value="11h30 – 23h00" aria-label="Horaires du jour"></td></tr>
+          </tbody>
+        </table>
+        <div class="tip">Un vrai tableau Google Sheets, utilisable comme une feuille Excel. S’il est indisponible, le site garde la dernière carte.</div>
       </div>
-      <div class="step">
-        <div class="day">Étape 2</div>
-        <h3>Vous voyez votre maquette</h3>
-        <p>Je vous montre votre futur site sur votre téléphone. Vous prenez le temps de réfléchir et vous me dites ce qui change.</p>
-      </div>
-      <div class="step">
-        <div class="day">Étape 3</div>
-        <h3>Mise en ligne</h3>
-        <p>Le site est publié, la fiche Google est à jour. Vous ne payez qu’après avoir validé.</p>
+      <div class="mini" aria-hidden="true">
+        <span class="sync" id="sync">Site mis à jour</span>
+        <div class="scr">
+          <div class="b0"><div class="nav">Le Comptoir <small>OUVERT</small></div><div class="ttl"><b>Smash burgers</b><span>Fait maison · 100 % halal</span></div></div>
+          <div class="b1"><b id="mh">Aujourd’hui · 11h30 – 23h00</b></div>
+          <div class="b2">
+            <div class="h">La carte</div>
+            <div class="it"><span>Smash classique</span><b data-m="0">8,50 €</b></div>
+            <div class="it"><span>Tacos poulet</span><b data-m="1">7,90 €</b></div>
+            <div class="it"><span>Menu étudiant</span><b data-m="2">9,00 €</b></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- Étapes -->
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow">Comment ça se passe</p>
+      <h2>Pas de visio, pas de formulaire. Je viens à vous.</h2>
+    </div>
+    <div class="steps">
+      <div class="step spot"><div class="n">01</div><h3>Je passe vous voir</h3><p>15 minutes pour parler de votre commerce. Je note vos horaires et je prends des photos.</p></div>
+      <div class="step spot"><div class="n">02</div><h3>Vous voyez votre maquette</h3><p>Je vous la montre sur votre téléphone. Vous prenez le temps, vous me dites ce qui change.</p></div>
+      <div class="step spot"><div class="n">03</div><h3>Mise en ligne</h3><p>Le site est publié, la fiche Google Maps est à jour. Vous ne payez qu’après avoir validé.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tarifs -->
 <section id="tarifs">
   <div class="wrap">
-    <header>
-      <h2>Tarifs clairs</h2>
-      <p>Un tarif de création unique, puis un abonnement facultatif. Aucun frais caché.</p>
-    </header>
+    <div class="sh">
+      <p class="eyebrow">Tarifs</p>
+      <h2>Un prix clair, payé une fois.</h2>
+      <p>Un tarif de création unique, puis un abonnement facultatif. Aucun frais caché, devis écrit avant de commencer.</p>
+    </div>
     <div class="prices">
-      <div class="price main">
+      <div class="price hero spot">
         <p class="eyebrow">Création du site</p>
-        <p class="amount">dès 400 € <small>une seule fois</small></p>
+        <p class="amount">400 €<small>dès, une seule fois</small></p>
         <ul>
           <li>Site vitrine d’une page, optimisé pour mobile</li>
           <li>Page supplémentaire : 75 €</li>
@@ -249,12 +428,12 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
           <li>Création et optimisation de votre fiche Google Maps</li>
           <li>Vous êtes propriétaire du site et de ses fichiers</li>
         </ul>
+        <a class="btn main" href="#contact" style="margin-top:30px">Demander ma maquette gratuite</a>
       </div>
-      <p class="eyebrow" style="margin-top:12px">En option</p>
-      <div class="forfaits">
-      <div class="price">
-        <p class="eyebrow">Abonnement maintenance</p>
-        <div class="amtrow"><p class="amount">25 € <small>par mois</small></p><span class="noeng">Sans engagement</span></div>
+      <div class="price side spot">
+        <p class="eyebrow">En option · Abonnement maintenance</p>
+        <p class="opt">25 €<small> / mois</small></p>
+        <span class="tagline">Sans engagement</span>
         <ul>
           <li>Nom de domaine .fr à votre nom, gestion et renouvellement inclus</li>
           <li>Hébergement sécurisé (HTTPS)</li>
@@ -262,87 +441,136 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);fo
           <li>Mises à jour du contenu incluses : photos, textes, nouveaux produits</li>
         </ul>
       </div>
-      </div>
     </div>
-    <p class="note">Le prix exact dépend du nombre de pages. Je vous le donne avant de commencer, par écrit.</p>
-    <p class="note"><strong>Sans abonnement</strong> : seule la création est facturée. Le site reste en ligne gratuitement sur une adresse GitHub. Vos prix et horaires se gèrent toujours depuis votre tableau ; l’achat du nom de domaine (environ 10 € par an) reste à votre charge. Toute intervention de ma part, mise à jour ou correction : 10 €.</p>
+    <div class="notes">
+      <div><b>Sans abonnement</b> : seule la création est facturée. Le site reste en ligne gratuitement sur une adresse web fournie, et vos prix et horaires se gèrent toujours depuis votre tableau. L’achat du nom de domaine (environ 10 € par an) reste à votre charge.</div>
+      <div><b>Intervention à la demande</b> : hors abonnement, toute mise à jour ou correction de ma part est facturée 10 €. Le prix exact de la création dépend du nombre de pages, et vous l’avez par écrit avant de commencer.</div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <header><h2>Les questions qu’on me pose</h2></header>
-    <details>
-      <summary>J’ai déjà Instagram, ça ne suffit pas ?</summary>
-      <p>Instagram est utile pour montrer vos produits. Mais quand quelqu’un cherche « coiffeur près de moi » sur Google, c’est un site et une fiche Google qui apparaissent, pas votre compte Instagram.</p>
-    </details>
-    <details>
-      <summary>Quelqu’un de ma famille peut me le faire.</summary>
-      <p>Très bien, si cette personne a le temps de le mettre à jour et de le suivre dans la durée. Sinon, je le fais pour vous et je reste disponible quand vous voulez changer quelque chose.</p>
-    </details>
-    <details>
-      <summary>Je n’y connais rien en informatique.</summary>
-      <p>C’est justement pour ça que je viens vous voir. Vous me dites ce que vous voulez, je m’occupe du reste et je vous explique simplement ce que j’ai fait.</p>
-    </details>
-    <details>
-      <summary>Et si je veux changer mes horaires ou mes photos ?</summary>
-      <p>Vos prix, produits et horaires se modifient directement dans votre tableau, depuis votre téléphone : le site se met à jour automatiquement. Pour le reste (photos, textes), un simple message suffit : c’est inclus dans l’abonnement, ou 10 € par intervention sans abonnement.</p>
-    </details>
-    <details>
-      <summary>Le tableau, c’est compliqué ?</summary>
-      <p>Non. Il s’agit d’un tableau Google Sheets, qui s’utilise comme une feuille Excel depuis votre téléphone. Chaque modification apparaît automatiquement sur le site. En cas d’indisponibilité du tableau, le site reste en ligne avec la carte intégrée à la création.</p>
-    </details>
-    <details>
-      <summary>Et si je ne prends pas l’abonnement ?</summary>
-      <p>Seule la création est facturée. Le site reste en ligne sur une adresse GitHub gratuite et vous en conservez les fichiers. Vos prix et horaires se gèrent depuis votre tableau. L’achat du nom de domaine est à votre charge, et je vous accompagne pour le faire. Toute intervention de ma part est facturée 10 €.</p>
-    </details>
-    <details>
-      <summary>Je dois payer avant de voir quelque chose ?</summary>
-      <p>Non. La maquette est gratuite et vous ne payez qu’une fois le site validé.</p>
-    </details>
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq">
+    <div class="sh"><p class="eyebrow">Questions</p><h2>Ce qu’on me demande souvent</h2></div>
+    <details><summary>J’ai déjà Instagram, ça ne suffit pas ?</summary><p>Instagram est utile pour montrer vos produits. Mais quand quelqu’un cherche « coiffeur près de moi » sur Google, c’est un site et une fiche Google qui apparaissent, pas votre compte Instagram.</p></details>
+    <details><summary>Quelqu’un de ma famille peut me le faire, non ?</summary><p>Très bien, si cette personne a le temps de le mettre à jour et de le suivre dans la durée. Sinon, je le fais pour vous et je reste disponible quand vous voulez changer quelque chose.</p></details>
+    <details><summary>Je n’y connais rien en informatique.</summary><p>C’est justement pour ça que je viens vous voir. Vous me dites ce que vous voulez, je m’occupe du reste et je vous explique simplement ce que j’ai fait.</p></details>
+    <details><summary>Et si je veux changer mes horaires ou mes photos ?</summary><p>Vos prix, produits et horaires se modifient directement dans votre tableau, depuis votre téléphone : le site se met à jour automatiquement. Pour le reste (photos, textes), un simple message suffit : c’est inclus dans l’abonnement, ou 10 € par intervention sans abonnement.</p></details>
+    <details><summary>Le tableau, c’est compliqué ?</summary><p>Non. Il s’agit d’un tableau Google Sheets, qui s’utilise comme une feuille Excel depuis votre téléphone. Chaque modification apparaît automatiquement sur le site. En cas d’indisponibilité du tableau, le site reste en ligne avec la carte intégrée à la création.</p></details>
+    <details><summary>Et si je ne prends pas l’abonnement ?</summary><p>Seule la création est facturée. Le site reste en ligne sur une adresse web gratuite et vous en conservez les fichiers. Vos prix et horaires se gèrent depuis votre tableau. L’achat du nom de domaine est à votre charge, et je vous accompagne pour le faire. Toute intervention de ma part est facturée 10 €.</p></details>
+    <details><summary>Je dois payer avant de voir quelque chose ?</summary><p>Non. La maquette est gratuite et vous ne payez qu’une fois le site validé.</p></details>
   </div>
 </section>
 
+<!-- Contact -->
 <section id="contact">
-  <div class="wrap contact">
-    <div>
-      <h2>Parlons de votre commerce</h2>
-      <p style="margin-top:12px;color:var(--muted);max-width:32em">Écrivez-moi ou appelez-moi : dites-moi le nom de votre commerce et votre quartier. Je reviens vers vous et je passe vous montrer une maquette. Pour toute autre question, un mail suffit.</p>
-    </div>
-    <div class="mailbox">
-      <p class="eyebrow">Téléphone</p>
-      <a class="addr" href="tel:+33766768655" style="text-decoration:none">07 66 76 86 55</a>
-      <p class="eyebrow" style="margin-top:20px">Email</p>
-      <span class="addr" id="addr">bstudio.bpro@gmail.com</span>
-      <button class="btn" id="copy" type="button">Copier l’adresse</button>
-      <p id="copied" class="note" style="margin-top:10px" hidden>Adresse copiée.</p>
+  <div class="wrap">
+    <div class="contact spot">
+      <p class="eyebrow">Contact</p>
+      <h2 style="margin-top:12px">Parlons de votre commerce.</h2>
+      <p>Dites-moi le nom de votre commerce et votre quartier. Je passe vous montrer une maquette, gratuitement.</p>
+      <a class="tel" href="tel:+33766768655">07 66 76 86 55</a>
+      <div class="row">
+        <a class="btn main" href="tel:+33766768655">Appeler</a>
+        <button class="btn ghost" id="copy" type="button">Copier l’adresse e-mail</button>
+      </div>
+      <p class="mail"><span id="addr">bstudio.bpro@gmail.com</span> <span id="copied" aria-live="polite"></span></p>
     </div>
   </div>
 </section>
+</main>
 
-<div class="wrap">
-  <footer>
-    <span>B Studio · Île-de-France</span>
-    <span>Sites web pour commerces en Île-de-France · <a href="/confidentialite.html">Confidentialité</a></span>
-  </footer>
+<footer>
+  <div class="wrap"><span>© B Studio · Sites web pour commerces locaux</span><span>Île-de-France</span></div>
+</footer>
+
+<div class="dock">
+  <a class="btn ghost" href="tel:+33766768655">Appeler</a>
+  <a class="btn main" href="#contact">Maquette gratuite</a>
 </div>
 
 <script>
 (function(){
-  var btn=document.getElementById('copy'),addr=document.getElementById('addr'),msg=document.getElementById('copied');
-  function selectAddr(){
-    var r=document.createRange();r.selectNodeContents(addr);
-    var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile=matchMedia('(max-width:860px)');
+  var root=document.documentElement;
+
+  /* lumière qui suit le curseur + reflets des cartes */
+  addEventListener('pointermove',function(e){
+    root.style.setProperty('--lx',e.clientX+'px');root.style.setProperty('--ly',e.clientY+'px');
+    var c=e.target.closest&&e.target.closest('.spot');
+    if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}
+  },{passive:true});
+
+  /* histoire au scroll : le téléphone s'éclate en couches, une étape par couche */
+  var story=document.getElementById('story'),phone=document.getElementById('phone'),gcard=document.getElementById('gcard');
+  var txts=[].slice.call(document.querySelectorAll('.txt')),bars=[].slice.call(document.querySelectorAll('.progress i'));
+  var bands=[].slice.call(phone.querySelectorAll('.band')),scene=document.querySelector('.scene');
+  var tx=0,ty=0,cur=-1,ticking=false;
+  function clamp(v){return v<0?0:v>1?1:v}
+  function ease(v){return v*v*(3-2*v)}
+  function frame(){
+    ticking=false;
+    var r=story.getBoundingClientRect(),span=r.height-innerHeight;
+    var t=clamp(-r.top/span);
+    var e=reduce?0:ease(clamp((t-.04)/.1))*ease(clamp((.94-t)/.08));
+    var s=t<.12?0:t>.9?6:1+Math.min(4,Math.floor((t-.12)/.78*5));
+    phone.classList.toggle('x',e>.3&&s>0&&s<6);
+    phone.style.setProperty('--rx',(e*38+ty)+'deg');
+    phone.style.transform='';
+    var ms=mobile.matches?Math.max(.4,Math.min(.62,(scene.clientHeight-30)/590)):1;
+    phone.style.setProperty('--ms',ms.toFixed(3));
+    phone.style.setProperty('--ry',(tx-e*0)+'deg');
+    phone.querySelector('.body').style.transform='translateX('+(-e*(mobile.matches?0:40))+'px) rotateZ('+(-e*(mobile.matches?18:28))+'deg)';
+    for(var i=0;i<bands.length;i++){
+      bands[i].style.transform='translateY('+(e*(i-1.5)*46)+'px) translateX('+(-e*i*14)+'px) translateZ('+(e*(40+i*72)*(mobile.matches?.6:1))+'px)';
+      bands[i].classList.toggle('on',+bands[i].dataset.b===s);
+    }
+    gcard.classList.toggle('on',s===5);
+    if(s!==cur){
+      cur=s;
+      txts.forEach(function(el){el.classList.toggle('on',+el.dataset.s===s)});
+      bars.forEach(function(b,i){b.classList.toggle('on',i===s-1)});
+    }
   }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  /* inclinaison du téléphone selon la souris (seulement au repos) */
+  if(!reduce){
+    document.querySelector('.stage').addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse')return;
+      tx=(e.clientX/innerWidth-.5)*22;ty=-(e.clientY/innerHeight-.5)*14;
+      phone.querySelector('.glare').style.setProperty('--ga',(120+tx*3)+'deg');req();
+    });
+  }
+  frame();
+
+  /* avant / après */
+  var ba=document.getElementById('ba'),rg=ba.querySelector('input');
+  rg.addEventListener('input',function(){ba.style.setProperty('--p',rg.value+'%')});
+
+  /* démo du tableau : chaque saisie met à jour le mini-téléphone */
+  var sync=document.getElementById('sync'),st;
+  function flash(el){el.classList.add('flash');sync.classList.add('on');clearTimeout(st);st=setTimeout(function(){sync.classList.remove('on');document.querySelectorAll('.flash').forEach(function(f){f.classList.remove('flash')})},1200)}
+  document.querySelectorAll('.sheet input').forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var v=inp.value.trim()||'—';
+      if(inp.hasAttribute('data-h')){var h=document.getElementById('mh');h.textContent='Aujourd’hui · '+v;flash(h);return}
+      if(/^\d+([.,]\d{1,2})?$/.test(v))v=v.replace('.',',')+' €';
+      var m=document.querySelector('[data-m="'+inp.dataset.i+'"]'),p=document.querySelector('[data-p="'+inp.dataset.i+'"]');
+      m.textContent=v;p.textContent=v;flash(m);
+    });
+  });
+
+  /* copier l'e-mail */
+  var btn=document.getElementById('copy'),addr=document.getElementById('addr'),msg=document.getElementById('copied');
   btn.addEventListener('click',function(){
-    var text=addr.textContent.trim();
-    function ok(){msg.hidden=false;msg.textContent='Adresse copiée.';}
-    function fail(){selectAddr();msg.hidden=false;msg.textContent='Adresse sélectionnée, copiez-la avec Ctrl+C.';}
-    try{
-      navigator.clipboard.writeText(text).then(ok,fail);
-    }catch(e){fail();}
+    function ok(){msg.textContent='· adresse copiée'}
+    function fail(){var r=document.createRange();r.selectNodeContents(addr);var s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='· adresse sélectionnée, copiez-la'}
+    try{navigator.clipboard.writeText(addr.textContent.trim()).then(ok,fail)}catch(e){fail()}
   });
 })();
 </script>
-
-</body></html>
+</body>
+</html>
