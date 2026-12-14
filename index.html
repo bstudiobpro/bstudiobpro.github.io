@@ -67,6 +67,7 @@ header.top .btn{min-height:44px;padding:0 16px}
 .txt h2{font-size:clamp(2rem,4.2vw,3.4rem);font-weight:800;margin-top:12px}
 .txt p.lead{margin-top:18px;font-size:1.15rem;color:var(--muted);max-width:30em}
 .txt .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.mlead{display:none}
 .txt .num{font:700 1rem var(--display);color:var(--glow);letter-spacing:.06em}
 .hint{margin-top:26px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem}
 .hint span{width:22px;height:34px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
@@ -127,26 +128,47 @@ section{position:relative;padding-block:110px}
 .sh p{margin-top:16px;font-size:1.12rem;color:var(--muted)}
 
 /* avant / après */
-.ba{position:relative;max-width:900px;margin:0 auto;aspect-ratio:16/10;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--panel);user-select:none;touch-action:pan-y;--p:50%}
-.ba .side{position:absolute;inset:0;display:grid;place-items:center}
+.ba{position:relative;max-width:960px;margin:0 auto;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:pan-y;--p:50%;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.ba .side{position:absolute;inset:0;display:flex;flex-direction:column}
 .ba .after{clip-path:inset(0 0 0 var(--p))}
-.ba .lab{position:absolute;top:18px;font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
-.ba .before .lab{left:18px;color:var(--muted)}
-.ba .after .lab{right:18px;color:var(--glow)}
-.ba .handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 20px var(--blue)}
+.ba .url{flex:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;font-size:.78rem}
+.ba .url i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.35}
+.ba .url span{margin-left:8px;padding:4px 12px;border-radius:8px;flex:1;max-width:260px}
+.ba .lab{position:absolute;bottom:16px;z-index:3;font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:rgba(0,0,0,.7);color:#fff}
+.ba .before .lab{left:16px}
+.ba .after .lab{right:16px;color:var(--glow)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 20px var(--blue);z-index:4;pointer-events:none}
 .ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);font-size:1.2rem;box-shadow:0 0 30px rgba(79,123,255,.7)}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.bare{width:min(78%,380px);background:#fff;color:#202124;border-radius:14px;padding:16px;font-size:.85rem;filter:grayscale(.3)}
-.bare b{display:block;font-size:1.1rem;font-weight:600}
-.bare .q{color:#70757A;margin-top:4px}
-.bare .none{margin-top:12px;padding:10px;border-radius:10px;background:#F1F3F4;color:#70757A;font-size:.78rem}
-.rich{width:min(86%,520px);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 60px rgba(255,180,94,.25)}
-.rich .top{height:150px;padding:18px;position:relative;background:radial-gradient(120% 90% at 85% 0%,rgba(255,180,94,.6),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(255,90,60,.5),transparent 60%),#1B0F0A}
-.rich .top b{position:absolute;left:18px;bottom:16px;font:800 1.7rem/1 var(--display);letter-spacing:-.03em}
-.rich .top small{position:absolute;right:16px;top:16px;font-weight:600;font-size:.7rem;background:var(--ok);color:#06210F;padding:3px 9px;border-radius:99px}
-.rich .bot{background:#120E0C;padding:14px 18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.rich .bot span{text-align:center;padding:10px 0;border-radius:10px;background:#2A1E16;color:#FFE1C0;font-weight:700;font-size:.78rem}
-.rich .bot span:first-child{background:var(--warm);color:#2A1300}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:5}
+/* le vieux site */
+.old{background:#D9D4C7;color:#222;font-family:"Times New Roman",Times,serif}
+.old .url{background:#C9C9C9;color:#444;font-family:Arial,sans-serif}
+.old .url span{background:#fff}
+.old .pg{flex:1;overflow:hidden;margin:10px auto 0;width:94%;background:#FFFDF4;border:2px outset #bbb;padding:10px 14px;font-size:13px;line-height:1.35}
+.old .ban{background:linear-gradient(#3B6FD8,#1B3E8F);color:#FFEB3B;font:bold 20px "Comic Sans MS","Comic Sans",cursive;text-align:center;padding:8px;border:2px ridge #FFD700}
+.old .nav{margin:6px 0;text-align:center;font-size:13px}
+.old .nav a{color:#0000EE;text-decoration:underline}
+.old .row{display:flex;gap:12px;margin-top:8px}
+.old .img{flex:none;width:30%;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#c8c0b0 0 6px,#d6cfc0 6px 12px);display:grid;place-items:center;font:11px Arial;color:#777;border:1px solid #999}
+.old .red{color:#C00;font-weight:bold}
+.old .foot{margin-top:10px;font-size:11px;color:#777;text-align:center}
+/* notre site */
+.neo{background:#0B0A0D;color:#F4E9DD}
+.neo .url{background:#16151B;color:#9A97A6}
+.neo .url span{background:#24222B;color:#E8E6F0}
+.neo .hero{position:relative;flex:1;padding:20px 26px;background:radial-gradient(90% 90% at 85% 10%,rgba(214,170,96,.55),transparent 55%),radial-gradient(70% 70% at 0% 100%,rgba(40,120,110,.5),transparent 60%),#0D1413;display:flex;flex-direction:column;justify-content:space-between}
+.neo .nv{display:flex;justify-content:space-between;align-items:center;font:800 1.05rem var(--display);color:#FFE7CC}
+.neo .nv small{font:700 .62rem var(--body);background:var(--ok);color:#06210F;padding:4px 9px;border-radius:99px}
+.neo h3{font:800 clamp(1.6rem,4vw,2.8rem)/.95 var(--display);color:#fff;letter-spacing:-.03em}
+.neo .tag{font-size:.82rem;color:#FFD9B0;margin-top:8px}
+.neo .hero > div:last-child{text-align:right}
+.neo .bt{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px}
+.neo .menu div{text-align:right}
+.neo .bt span{padding:10px 16px;border-radius:12px;font:700 .8rem var(--body);background:#2A1E16;color:#FFE1C0}
+.neo .bt span:first-child{background:var(--warm);color:#2A1300}
+.neo .menu{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 26px 50px;background:#100D0C}
+.neo .menu div{padding:10px 12px;border-radius:12px;background:#1A1512;font-size:.78rem}
+.neo .menu b{display:block;font:700 .95rem var(--display);color:var(--warm)}
 .bacap{text-align:center;margin-top:16px;color:var(--muted);font-size:.95rem}
 
 /* démo du tableau */
@@ -221,9 +243,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (max-width:860px){
   header.top nav a.lk{display:none}
-  .story{height:560vh}
+  .story{height:400vh}
   .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;align-items:start;padding-top:84px}
-  .texts{min-height:255px}
+  .texts{min-height:290px}
+  .mlead{display:block;margin-top:12px;font-size:1rem;color:var(--fg)}
   .txt[data-s="0"] p.lead,.txt[data-s="0"] .btn.ghost{display:none}
   .scene{overflow:visible}
   .txt h1{font-size:2.25rem}
@@ -243,9 +266,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   section{padding-block:80px}
   .price{padding:26px}
   .contact{padding:36px 22px}
-  .ba{aspect-ratio:1/1}
-  .bare,.rich{width:88%}
-  .rich .top{height:170px}
+  .ba{aspect-ratio:auto;height:540px}
+  .old .row{flex-direction:column}
+  .old .img{width:60%}
+  .neo .menu{grid-template-columns:1fr}
+  .neo .hero{padding:18px}
   .dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:rgba(7,8,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
   .dock .btn{min-height:48px;padding:0 10px}
 }
@@ -280,6 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="txt on" data-s="0">
         <p class="eyebrow">Sites web pour commerces locaux · Île-de-France</p>
         <h1 style="margin-top:14px">Quand on vous cherche, <em>on vous trouve.</em></h1>
+        <p class="mlead">Je crée le site de votre commerce. Dès 400 €, et vous ne payez que si la maquette vous plaît.</p>
         <p class="lead">Je crée le site de votre restaurant, de votre salon ou de votre boutique : pensé pour le téléphone, relié à votre fiche Google Maps, et vos prix modifiables par vous-même.</p>
         <div class="cta">
           <a class="btn main" href="#contact">Demander une maquette gratuite</a>
@@ -336,20 +362,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sh">
       <p class="eyebrow">Avant · après</p>
-      <h2>Ce que voit votre client, aujourd’hui et demain.</h2>
-      <p>Faites glisser la barre.</p>
+      <h2>Un vieux site face à un site B Studio.</h2>
+      <p>À gauche, le genre de site qu’on trouve encore chez beaucoup de commerces. À droite, le même commerce avec un site B Studio. Faites glisser la barre.</p>
     </div>
     <div class="ba" id="ba">
-      <div class="side before">
-        <span class="lab">Aujourd’hui</span>
-        <div class="bare"><b>Le Comptoir</b><div class="q">Restauration rapide</div><div class="none">Aucun site web · Horaires non renseignés · 3 photos floues</div></div>
+      <div class="side old before">
+        <div class="url"><i></i><i></i><i></i><span>lesalon.fr</span></div>
+        <div class="pg">
+          <div class="ban">Bienvenue sur le site du Salon !!!</div>
+          <div class="nav"><a>Accueil</a> | <a>Menu</a> | <a>Contact</a> | <a>Livre d’or</a></div>
+          <div class="row">
+            <div class="img">photo.jpg</div>
+            <div>Le Salon vous accueille pour toutes vos coupes. Venez nous rendre visite !<br><br><span class="red">Horaires : nous consulter</span><br>Nos tarifs sont disponibles en <a style="color:#0000EE;text-decoration:underline">PDF (4 Mo)</a>.</div>
+          </div>
+          <div class="foot">© 2014 · Site optimisé pour Internet Explorer · Vous êtes le visiteur n° 001284</div>
+        </div>
+        <span class="lab">Vieux site</span>
       </div>
-      <div class="side after">
-        <span class="lab">Avec B Studio</span>
-        <div class="rich"><div class="top"><small>OUVERT</small><b>Le Comptoir</b></div><div class="bot"><span>Appeler</span><span>Itinéraire</span><span>La carte</span></div></div>
+      <div class="side neo after">
+        <div class="url"><i></i><i></i><i></i><span>lesalon.fr</span></div>
+        <div class="hero">
+          <div class="nv">Le Salon <small>OUVERT · 20H</small></div>
+          <div><h3>Coupes<br>&amp; barbes</h3><div class="tag">Avec ou sans rendez-vous · 12 rue de la Gare</div><div class="bt"><span>Réserver</span><span>Appeler</span><span>Itinéraire</span></div></div>
+        </div>
+        <div class="menu"><div><b>15 €</b>Coupe homme</div><div><b>22 €</b>Coupe + barbe</div><div><b>10 €</b>Coupe enfant</div></div>
+        <span class="lab">Site B Studio</span>
       </div>
       <div class="handle"></div>
-      <input type="range" min="3" max="97" value="50" aria-label="Comparer avant et après">
+      <input type="range" min="3" max="97" value="50" aria-label="Comparer le vieux site et le site B Studio">
     </div>
     <p class="bacap">Exemple d’un commerce fictif. Vos maquettes sont toujours originales, jamais un modèle recopié.</p>
   </div>
@@ -365,14 +405,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="demo">
       <div class="sheet">
-        <div class="bar"><i>▦</i>Le Comptoir – Carte et horaires</div>
+        <div class="bar"><i>▦</i>Le Fournil – Prix et horaires</div>
         <table>
           <thead><tr><th>Produit</th><th style="width:42%">Prix</th></tr></thead>
           <tbody>
-            <tr><td class="l">Smash classique</td><td><input data-i="0" value="8,50 €" inputmode="decimal" aria-label="Prix du smash classique"></td></tr>
-            <tr><td class="l">Tacos poulet</td><td><input data-i="1" value="7,90 €" inputmode="decimal" aria-label="Prix des tacos poulet"></td></tr>
-            <tr><td class="l">Menu étudiant</td><td><input data-i="2" value="9,00 €" inputmode="decimal" aria-label="Prix du menu étudiant"></td></tr>
-            <tr><td class="l">Horaires du jour</td><td><input data-h value="11h30 – 23h00" aria-label="Horaires du jour"></td></tr>
+            <tr><td class="l">Baguette tradition</td><td><input data-i="0" value="1,20 €" inputmode="decimal" aria-label="Prix de la baguette tradition"></td></tr>
+            <tr><td class="l">Croissant</td><td><input data-i="1" value="1,30 €" inputmode="decimal" aria-label="Prix du croissant"></td></tr>
+            <tr><td class="l">Pain au chocolat</td><td><input data-i="2" value="1,40 €" inputmode="decimal" aria-label="Prix du pain au chocolat"></td></tr>
+            <tr><td class="l">Horaires du jour</td><td><input data-h value="6h30 – 20h00" aria-label="Horaires du jour"></td></tr>
           </tbody>
         </table>
         <div class="tip">Un vrai tableau Google Sheets, utilisable comme une feuille Excel. S’il est indisponible, le site garde la dernière carte.</div>
@@ -380,13 +420,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="mini" aria-hidden="true">
         <span class="sync" id="sync">Site mis à jour</span>
         <div class="scr">
-          <div class="b0"><div class="nav">Le Comptoir <small>OUVERT</small></div><div class="ttl"><b>Smash burgers</b><span>Fait maison · 100 % halal</span></div></div>
-          <div class="b1"><b id="mh">Aujourd’hui · 11h30 – 23h00</b></div>
+          <div class="b0"><div class="nav">Le Fournil <small>OUVERT</small></div><div class="ttl"><b>Pains &amp; viennoiseries</b><span>Cuits sur place chaque matin</span></div></div>
+          <div class="b1"><b id="mh">Aujourd’hui · 6h30 – 20h00</b></div>
           <div class="b2">
             <div class="h">La carte</div>
-            <div class="it"><span>Smash classique</span><b data-m="0">8,50 €</b></div>
-            <div class="it"><span>Tacos poulet</span><b data-m="1">7,90 €</b></div>
-            <div class="it"><span>Menu étudiant</span><b data-m="2">9,00 €</b></div>
+            <div class="it"><span>Baguette tradition</span><b data-m="0">1,20 €</b></div>
+            <div class="it"><span>Croissant</span><b data-m="1">1,30 €</b></div>
+            <div class="it"><span>Pain au chocolat</span><b data-m="2">1,40 €</b></div>
           </div>
         </div>
       </div>
@@ -558,8 +598,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       var v=inp.value.trim()||'—';
       if(inp.hasAttribute('data-h')){var h=document.getElementById('mh');h.textContent='Aujourd’hui · '+v;flash(h);return}
       if(/^\d+([.,]\d{1,2})?$/.test(v))v=v.replace('.',',')+' €';
-      var m=document.querySelector('[data-m="'+inp.dataset.i+'"]'),p=document.querySelector('[data-p="'+inp.dataset.i+'"]');
-      m.textContent=v;p.textContent=v;flash(m);
+      var m=document.querySelector('[data-m="'+inp.dataset.i+'"]');
+      m.textContent=v;flash(m);
     });
   });
 
