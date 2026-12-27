@@ -377,9 +377,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .dock .btn{min-height:48px;padding:0 10px}
 }
 @media (prefers-reduced-motion:reduce){
+  /* iPhone « Réduire les animations » : le site garde ses animations (choix de Bilel), seul le saut des liens est direct */
   html{scroll-behavior:auto}
-  .txt,.gcard,.band,.btn,.atl *{transition:none}
-  .hint span::after{animation:none}
 }
 </style>
 </head>
@@ -679,7 +678,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 (function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mobile=matchMedia('(max-width:860px)');
   var root=document.documentElement;
 
@@ -701,7 +699,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     ticking=false;
     var r=story.getBoundingClientRect(),span=r.height-innerHeight;
     var t=clamp(-r.top/span);
-    var e=reduce?0:ease(clamp((t-.04)/.1))*ease(clamp((.94-t)/.08));
+    var e=ease(clamp((t-.04)/.1))*ease(clamp((.94-t)/.08));
     var s=t<.12?0:t>.9?6:1+Math.min(4,Math.floor((t-.12)/.78*5));
     phone.classList.toggle('x',e>.3&&s>0&&s<6);
     phone.style.setProperty('--rx',(e*38+ty)+'deg');
@@ -724,13 +722,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
   /* inclinaison du téléphone selon la souris (seulement au repos) */
-  if(!reduce){
-    document.querySelector('.stage').addEventListener('pointermove',function(e){
-      if(e.pointerType!=='mouse')return;
-      tx=(e.clientX/innerWidth-.5)*22;ty=-(e.clientY/innerHeight-.5)*14;
-      phone.querySelector('.glare').style.setProperty('--ga',(120+tx*3)+'deg');req();
-    });
-  }
+  document.querySelector('.stage').addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse')return;
+    tx=(e.clientX/innerWidth-.5)*22;ty=-(e.clientY/innerHeight-.5)*14;
+    phone.querySelector('.glare').style.setProperty('--ga',(120+tx*3)+'deg');req();
+  });
   frame();
 
   /* avant / après */
@@ -770,12 +766,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       $('aMT').textContent=s.mt;$('aNote').textContent=s.note;$('aArt').innerHTML=s.art;
       page.classList.remove('t0','t1','t2');page.classList.add('t'+SHOPS.indexOf(s));
     }
-    function finalState(s){
-      fill(s);page.classList.add('dress');nameEl.textContent=s.name;ph.style.display='none';page.style.setProperty('--acc',COLORS[s.sw]);
-      slots.forEach(function(x){x.classList.add('in')});blks.forEach(function(b){b.classList.add('used')});
-      sws[s.sw].classList.add('sel');url.textContent=s.url;addr.classList.add('live');pub.classList.add('ok');pubT.textContent='En ligne';page.classList.add('live');cur.style.display='none';
-    }
-    if(reduce){finalState(SHOPS[0]);return}
 
     var vis=false,x=40,y=40;
     /* la page finie s'incline sous la souris (ou au défilement sur mobile) */
