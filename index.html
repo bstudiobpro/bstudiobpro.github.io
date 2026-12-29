@@ -61,9 +61,8 @@ header.top .btn{min-height:44px;padding:0 16px}
 .story{overflow-x:clip;position:relative;z-index:0;isolation:isolate;height:620vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:1160px;margin:0 auto;padding:66px max(20px,env(safe-area-inset-left)) 0}
 .texts{position:relative;min-height:400px}
-.txt{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;pointer-events:none}
-.txt{transition:opacity .2s,transform .2s}
-.txt.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .45s .15s,transform .45s .15s}
+.txt{position:absolute;inset:0 0 auto 0;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .2s,transform .2s,visibility 0s .2s;pointer-events:none}
+.txt.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .45s .15s,transform .45s .15s}
 .txt h1{font-size:clamp(3rem,7vw,6rem);font-weight:800;line-height:.92}
 .txt h2{font-size:clamp(2.4rem,5.2vw,4.4rem);font-weight:800}
 .txt p.lead{margin-top:18px;font-size:1.15rem;color:var(--muted);max-width:30em}
@@ -133,7 +132,7 @@ section{position:relative;padding-block:104px}
 .sheet th{background:#F1F3F4;color:#5F6368;font-weight:600;font-size:.75rem;text-align:left;padding:8px 12px;border-bottom:1px solid #E0E0E0}
 .sheet td{border-bottom:1px solid #EEE;padding:0}
 .sheet td.l{padding:12px}
-.sheet input{width:100%;min-height:46px;border:0;padding:0 12px;font:600 .95rem var(--body);color:#1A73E8;background:#FFFDF2}
+.sheet input{width:100%;min-height:46px;border:0;padding:0 12px;font:600 16px var(--body);color:#1A73E8;background:#FFFDF2}
 .sheet input:focus{outline:2px solid #1A73E8;outline-offset:-2px;background:#fff}
 .sheet .tip{padding:12px 16px;font-size:.8rem;color:#5F6368;background:#F8F9FA}
 .mini{position:relative;width:260px;margin:0 auto;border-radius:36px;padding:10px;background:#050608;box-shadow:0 0 0 2px #4A4F59}
@@ -150,7 +149,7 @@ section{position:relative;padding-block:104px}
 
 /* étapes */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.step{min-width:0;padding-top:20px;border-top:4px solid var(--blue)}
+.step{min-width:0}
 .step .n{font:800 5.5rem/.8 var(--display);font-stretch:75%;color:var(--blue)}
 .step h3{font-size:1.75rem;margin-top:20px}
 .step p{margin-top:10px;color:var(--muted)}
@@ -199,8 +198,10 @@ details p{margin-top:10px;color:var(--muted);max-width:44em}
 #contact :focus-visible{outline-color:var(--ink)}
 .contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .contact .mail{font-size:1rem}
-footer{padding-block:30px 110px;color:var(--muted);font-size:.9rem}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.contact .mail a{display:inline-block;padding-block:10px}
+footer{padding-block:24px calc(24px + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer .wrap{align-items:center;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* atelier : un curseur construit le site d'un commerce */
 .atl{position:relative;max-width:1000px;margin:0 auto;border-radius:13px;overflow:hidden;border:1.5px solid var(--line);background:#0C0E12;user-select:none}
@@ -213,7 +214,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .atl .pub{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:9px;background:var(--blue);color:var(--ink);font:600 .82rem var(--body);transition:transform .15s,background .3s}
 .atl .pub.press{transform:scale(.94)}
 .atl .pub.ok{background:var(--ok);color:#06210F}
-.atl .pub .spin{display:none;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+.atl .pub .spin{display:none;width:12px;height:12px;border-radius:50%;border:2px solid rgba(18,20,24,.35);border-top-color:var(--ink);animation:spin .7s linear infinite}
 .atl .pub.wait .spin{display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 .atl .work{display:grid;grid-template-columns:230px 1fr;height:500px}
@@ -233,24 +234,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .atl .sw{display:flex;gap:8px}
 .atl .sw span{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2px #15181D,0 0 0 3px transparent;transition:box-shadow .25s}
 .atl .sw span.sel{box-shadow:0 0 0 2px #15181D,0 0 0 4px #fff}
-.atl .canvas{position:relative;display:grid;place-items:center;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/18px 18px,#0C0E12;min-width:0}
-.atl .page{--acc:#80869A;--card:#1A1820;position:relative;width:300px;padding:10px;border-radius:24px;background:#14161D;border:1px solid rgba(255,255,255,.08);display:grid;gap:8px;transition:box-shadow .6s,background-color .6s}
-.atl .page.t0.dress{--card:#24171C;background:#1A1014}
-.atl .page.t1.dress{--card:#1A1D23;background:#101216}
-.atl .page.t2.dress{--card:#17211A;background:#0E140F}
-.atl .page.t0 .s1 b{font:italic 600 1.7rem/1 Georgia,'Times New Roman',serif;letter-spacing:-.01em}
-.atl .page.t1 .s1 b{text-transform:uppercase;font-size:1.3rem;letter-spacing:.02em}
-.atl .page.t1 .s3 .it b{font-family:ui-monospace,Consolas,monospace;font-size:.76rem;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.07)}
-.atl .page.t2 .s3 .it b{padding:1px 8px;border-radius:99px;background:var(--acc);color:#0B1A10}
-.atl .page.t2 .s1 b{font-size:1.45rem}
+.atl .canvas{position:relative;display:grid;place-items:center;background:#0C0E12;min-width:0}
+.atl .page{--acc:#B4B8BF;--card:#F4F4F2;--tx:#23262B;--ln:#D3D4D3;--r:6px;position:relative;width:300px;padding:10px;border-radius:12px;background:#E4E5E4;display:grid;gap:8px;transition:background-color .6s}
+.atl .page.dress.t0{--card:#FFF8F5;--tx:#4A1526;--ln:#EFCFD2;background:#FBE6E4}
+.atl .page.dress.t1{--card:#24262B;--tx:#F7F4EC;--ln:#45484F;background:#15161A}
+.atl .page.dress.t2{--card:#F3F7EC;--tx:#123322;--ln:#BFD3BE;background:#DCEAD8}
+.atl .page.t0{--r:16px}.atl .page.t1{--r:0px;border-radius:4px}
+.atl .page.t0 .s1 b{font:italic 600 1.8rem/1 Georgia,'Times New Roman',serif;letter-spacing:-.01em}
+.atl .page.t1 .s1 b{text-transform:uppercase}
+.atl .page.t2 .s1 b{font-stretch:100%;font-size:1.45rem;letter-spacing:-.03em}
 .atl .art{position:absolute;right:14px;top:36px;width:52px;height:52px;color:#15120F}
 .atl .page.live{animation:out 1s cubic-bezier(.2,.9,.3,1)}
 @keyframes out{0%{transform:perspective(900px) rotateY(-14deg) rotateX(6deg) scale(.96)}100%{transform:none}}
-.atl .page.live{box-shadow:0 0 0 3px var(--acc)}
-.atl .slot{position:relative;border-radius:14px;outline:1.5px dashed rgba(255,255,255,.16);outline-offset:-1.5px;transition:outline-color .2s,background .2s}
-.atl .slot.hot{outline-color:var(--glow);background:rgba(79,140,255,.1)}
+.atl .slot{position:relative;border-radius:var(--r);outline:1.5px dashed #A3A7AD;outline-offset:-1.5px;transition:outline-color .2s,background .2s}
+.atl .slot.hot{outline-color:var(--blue);background:rgba(79,140,255,.25)}
 .atl .slot.in{outline-color:transparent;background:none}
-.atl .slot > div{position:absolute;inset:0;border-radius:14px;overflow:hidden;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.25)}
+.atl .slot > div{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.25)}
 .atl .slot.in > div{opacity:1;transform:none}
 .atl .s1{height:136px}.atl .s2{height:50px}.atl .s3{height:118px}.atl .s4{height:46px}
 .atl .acc{transition:background-color .6s,color .6s}
@@ -260,17 +259,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .atl .s1 .top small{font:600 .74rem var(--body)}
 .atl .s1 b{position:relative;display:block;padding-right:48px;font:800 1.7rem/.95 var(--display);font-stretch:75%;color:#15120F}
 .atl .s1 em{position:relative;display:block;margin-top:5px;font-style:normal;font-size:.76rem;color:#15120F}
-.atl .s2 > div{transition:background-color .6s;background:var(--card);padding:0 14px;display:flex;align-items:center;justify-content:space-between;font-size:.74rem;color:#E6E2EA}
-.atl .s2 b{font:700 .82rem var(--display);color:#fff;white-space:nowrap}
+.atl .s2 > div{transition:background-color .6s;background:var(--card);padding:0 14px;display:flex;align-items:center;justify-content:space-between;font-size:.74rem;color:var(--tx)}
+.atl .s2 b{font:700 .82rem var(--body);color:var(--tx);white-space:nowrap}
 .atl .s2 .acc{white-space:nowrap;margin-left:8px}
-.atl .s2 .acc{color:var(--acc);font-weight:600}
+.atl .s2 .acc{color:var(--tx)}
 .atl .s3 > div{transition:background-color .6s;background:var(--card);padding:10px 14px}
-.atl .s3 .h{font:700 .8rem var(--body);color:var(--acc)}
-.atl .s3 .it{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.76rem;color:#E6E2EA}
+.atl .s3 .h{font:700 .84rem var(--body);color:var(--tx)}
+.atl .s3 .it{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--ln);font-size:.76rem;color:var(--tx)}
 .atl .s3 .it:last-child{border:0}
-.atl .s3 .it b{font:700 .8rem var(--display);color:#fff}
+.atl .s3 .it b{font:700 .8rem var(--body);color:var(--tx)}
 .atl .s4 > div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.atl .s4 span{display:grid;place-items:center;border-radius:12px;font:700 .78rem var(--body);background:var(--card);color:#fff;transition:background-color .6s}
+.atl .s4 span{display:grid;place-items:center;border-radius:var(--r);font:700 .78rem var(--body);background:var(--card);color:var(--tx);transition:background-color .6s}
 .atl .s4 span.acc{background:var(--acc);color:#111}
 .atl .ghost{position:absolute;left:0;top:0;z-index:5;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;background:var(--blue);color:var(--ink);font:600 .82rem var(--body);box-shadow:0 14px 30px -8px rgba(0,0,0,.7);opacity:0;pointer-events:none;will-change:transform;transition:opacity .2s}
 .atl .ghost svg{width:15px;height:15px}
@@ -278,7 +277,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .atl .cur svg{width:100%;height:100%;transform-origin:4px 3px;transition:transform .12s}
 .atl .cur.down svg{transform:scale(.82)}
 .atl .ring{position:absolute;left:0;top:0;z-index:5;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--glow);opacity:0;pointer-events:none}
-.atl .toast{position:absolute;right:18px;top:62px;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:#fff;color:#111;font:600 .86rem var(--body);box-shadow:0 20px 40px -10px rgba(0,0,0,.7);opacity:0;transform:translateY(-12px);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2);white-space:nowrap}
+.atl .toast{position:absolute;right:14px;top:62px;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:#fff;color:#111;font:600 .86rem var(--body);box-shadow:0 20px 40px -10px rgba(0,0,0,.7);opacity:0;transform:translateY(-12px);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2);white-space:pre;line-height:1.3}
 .atl .toast.on{opacity:1;transform:none}
 .atl .toast i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#06210F;font-style:normal;font-size:.8rem}
 .atlcap{max-width:1000px;margin:16px auto 0;color:var(--muted);font-size:.95rem}
@@ -291,20 +290,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   header.top .btn{display:none}
   header.top .lk.m{display:block}
   .story{height:400vh}
-  .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;align-items:start;padding-top:84px}
-  .texts{min-height:290px}
+  .stage{display:block;padding-top:84px}
+  .texts{min-height:0;z-index:2}
   .mlead{display:block;margin-top:12px;font-size:1rem;color:var(--fg)}
   .txt[data-s="0"] p.lead,.txt[data-s="0"] .btn.ghost{display:none}
-  .scene{overflow:visible}
   .txt h1{font-size:3.1rem}
   .txt h2{font-size:2.5rem}
   .txt p.lead{font-size:1rem;margin-top:12px}
   .txt .cta{margin-top:18px}
   .hint,.progress{display:none}
-  .scene{align-self:stretch;margin-bottom:100px}
-  .scene{display:block;position:relative}
-  .phone{position:absolute;left:50%;top:10px;margin-left:-145px;transform-origin:50% 0;transform:scale(var(--ms,.55)) rotateX(var(--rx)) rotateY(var(--ry))}
-  .halo{width:340px;height:340px;border-width:28px;left:50%;top:30px;margin-left:-60px}
+  .scene{display:block;position:absolute;inset:0;height:auto}
+  .phone{position:absolute;left:50%;top:0;margin-left:-145px;transform-origin:50% 0;transform:translateY(var(--y,390px)) scale(var(--ms,.9)) rotateX(var(--rx)) rotateY(var(--ry))}
+  .halo{width:340px;height:340px;border-width:28px;left:50%;top:0;margin-left:-60px;transform:translateY(var(--y,390px))}
   .gcard{right:-30px}
   .demo,.prices,.notes{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:36px}
@@ -313,14 +310,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .step h3{margin-top:0}
   .faq{display:block}
   .faq .sh{position:static}
-  section{padding-block:80px}
+  section{padding-block:56px}
+  html{scroll-padding-top:36px}
   .price{padding:26px 22px}
   .price.side{padding:36px 0 0}
   .atl .chrome{padding:0 8px 0 12px;gap:6px}
   .atl .chrome i{width:8px;height:8px}
   .atl .addr{margin-left:4px;padding:0 9px;font-size:.7rem}
   .atl .pub{height:30px;padding:0 11px;font-size:.76rem}
-  .atl .work{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:580px}
+  .atl .work{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}
+  .atl .canvas{padding:12px}
+  .atl .blocks{grid-column:1/-1}
+  .atl .side > div:nth-child(2) .lbl{display:none}
+  .atl .page{gap:6px;padding:8px}
   .atl .side{border-right:0;border-bottom:1px solid var(--line);padding:12px;gap:10px;display:grid;grid-template-columns:1fr auto;align-items:end}
   .atl .side > div:nth-child(2){grid-column:1/-1;order:3}
   .atl .lbl{margin-bottom:6px;font-size:.74rem}
@@ -330,11 +332,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .atl .sw{gap:6px;padding-bottom:3px}
   .atl .sw span{width:26px;height:26px}
   .atl .page{width:min(296px,100%)}
-  .atl .toast{right:auto;left:12px;top:56px}
-  .atl .s1{height:120px}
-  .atl .s1 b{font-size:1.35rem}
+  .atl .toast{display:none}
+  .atl .s1{height:104px}.atl .s2{height:40px}.atl .s3{height:112px}.atl .s4{height:40px}
+  .atl .s1 > div{padding:10px 12px}.atl .s2 > div,.atl .s3 > div{padding-inline:12px}
+  .atl .art{top:30px;right:12px;width:42px;height:42px}
+  .atl .page.t2 .s1 b{font-size:1.25rem}
   .dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:var(--ink);border-top:1.5px solid var(--line)}
   .dock .btn{min-height:48px;padding:0 10px}
+  .dock{transition:transform .25s,visibility 0s}
+  .dock.off{transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+  .sh{margin-bottom:32px}
+  .contact .row{display:grid;grid-template-columns:1fr}
+  .contact .tel{font-size:min(17.5vw,6.5rem)}
+}
+@media (max-width:350px){
+  .txt .cta .btn{padding:0 14px;font-size:.95rem}
+  .dock .btn{font-size:.92rem;padding:0 6px}
+}
+@media (max-width:860px) and (max-height:480px){
+  .texts{width:52%}
+  .scene{left:50%}
+  .txt h1{font-size:2.1rem}
+  .txt h2{font-size:1.8rem}
 }
 @media (prefers-reduced-motion:reduce){
   /* iPhone « Réduire les animations » : le site garde ses animations (choix de Bilel), seul le saut des liens est direct */
@@ -363,8 +382,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="texts" aria-live="polite">
       <div class="txt on" data-s="0">
         <h1>Quand on vous cherche, on vous trouve.</h1>
-        <p class="mlead">Je crée des sites pour les commerces <span style="white-space:nowrap">d’Île-de-France</span>. Dès 400 €, que vous payez après la mise en ligne.</p>
-        <p class="lead">Je crée des sites pour les restaurants, les salons et les boutiques <span style="white-space:nowrap">d’Île-de-France</span>. Vos clients y trouvent vos horaires, votre adresse et vos prix. C’est à partir de 400 €, et vous payez après la mise en ligne.</p>
+        <p class="mlead">Je crée des sites pour les commerces <span style="white-space:nowrap">d’Île-de-France</span>. Dès 400 €, que vous payez après la mise en ligne.</p>
+        <p class="lead">Je crée des sites pour les restaurants, les salons et les boutiques <span style="white-space:nowrap">d’Île-de-France</span>. Vos clients y trouvent vos horaires, votre adresse et vos prix. C’est à partir de 400 €, et vous payez après la mise en ligne.</p>
         <div class="cta">
           <a class="btn main" href="#contact">Demander une maquette gratuite</a>
           <a class="btn ghost" href="#tarifs">Voir les tarifs</a>
@@ -373,7 +392,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
       <div class="txt" data-s="1"><h2>Votre vitrine</h2><p class="lead">Votre nom et vos couleurs en premier, comme sur votre devanture. On sait tout de suite chez qui on est.</p></div>
       <div class="txt" data-s="2"><h2>Horaires et adresse</h2><p class="lead">On voit si vous êtes ouvert avant de se déplacer. Un appui sur l’adresse lance l’itinéraire.</p></div>
-      <div class="txt" data-s="3"><h2>Votre carte, vos prix</h2><p class="lead">Le poulet augmente ? Vous changez le prix dans un tableau, depuis votre téléphone, et il change sur le site.</p></div>
+      <div class="txt" data-s="3"><h2>Votre carte, vos prix</h2><p class="lead">Le poulet augmente ? Vous changez le prix dans un tableau, depuis votre téléphone, et il change sur le site.</p></div>
       <div class="txt" data-s="4"><h2>Un bouton pour appeler</h2><p class="lead">Un appui et ça sonne chez vous. Le bouton pour commander est juste à côté.</p></div>
       <div class="txt" data-s="5"><h2>Votre fiche Google Maps</h2><p class="lead">Je la crée avec vous, avec vos horaires et le lien vers le site, pour les gens qui cherchent un commerce dans votre quartier.</p></div>
       <div class="txt" data-s="6"><h2>Votre site est prêt en quelques jours.</h2><p class="lead">Vous le payez quand il est en ligne, pas avant.</p><div class="cta"><a class="btn main" href="#contact">Demander une maquette gratuite</a></div></div>
@@ -393,9 +412,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <div class="band b1" data-b="2"><b>Aujourd’hui, 11h30 à 23h</b><div class="row"><span>12 rue de la Gare</span><span style="color:#B32E14;font-weight:600">Itinéraire</span></div></div>
             <div class="band b2" data-b="3">
               <div class="h">La carte</div>
-              <div class="it"><span>Smash classique</span><b data-p="0">8,50 €</b></div>
-              <div class="it"><span>Tacos poulet</span><b data-p="1">7,90 €</b></div>
-              <div class="it"><span>Menu étudiant</span><b data-p="2">9,00 €</b></div>
+              <div class="it"><span>Smash classique</span><b data-p="0">8,50 €</b></div>
+              <div class="it"><span>Tacos poulet</span><b data-p="1">7,90 €</b></div>
+              <div class="it"><span>Menu étudiant</span><b data-p="2">9,00 €</b></div>
             </div>
             <div class="band b3" data-b="4"><span>Appeler</span><span>Commander</span></div>
             <div class="notch"></div>
@@ -462,7 +481,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sh">
       <h2>Changez un prix, le site suit.</h2>
-      <p>Essayez ici : tapez un autre prix pour la baguette et regardez le téléphone. Vous ferez pareil avec les vôtres, sans m’appeler.</p>
+      <p>Essayez ici : tapez un autre prix pour la baguette et regardez le téléphone. Vous ferez pareil avec les vôtres, sans m’appeler.</p>
     </div>
     <div class="demo">
       <div class="sheet">
@@ -476,7 +495,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <tr><td class="l">Horaires du jour</td><td><input data-h value="6h30 à 20h" aria-label="Horaires du jour"></td></tr>
           </tbody>
         </table>
-        <div class="tip">C’est un tableau Google Sheets, il marche comme Excel. S’il est indisponible, le site garde la dernière carte.</div>
+        <div class="tip">C’est un tableau Google Sheets, il marche comme Excel. S’il est en panne, votre site reste en ligne.</div>
       </div>
       <div class="mini" aria-hidden="true">
         <span class="sync" id="sync">Site mis à jour</span>
@@ -485,9 +504,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="b1"><b id="mh">Aujourd’hui, 6h30 à 20h</b></div>
           <div class="b2">
             <div class="h">La carte</div>
-            <div class="it"><span>Baguette tradition</span><b data-m="0">1,20 €</b></div>
-            <div class="it"><span>Croissant</span><b data-m="1">1,30 €</b></div>
-            <div class="it"><span>Pain au chocolat</span><b data-m="2">1,40 €</b></div>
+            <div class="it"><span>Baguette tradition</span><b data-m="0">1,20 €</b></div>
+            <div class="it"><span>Croissant</span><b data-m="1">1,30 €</b></div>
+            <div class="it"><span>Pain au chocolat</span><b data-m="2">1,40 €</b></div>
           </div>
         </div>
       </div>
@@ -499,7 +518,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section>
   <div class="wrap">
     <div class="sh">
-      <h2>Je viens vous voir dans votre commerce.</h2>
+      <h2>Comment ça se passe</h2>
     </div>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Je passe vous voir</h3><p>Comptez 15 minutes. On parle de votre commerce, je note vos horaires et je prends des photos.</p></div>
@@ -519,13 +538,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="prices">
       <div class="price hero">
         <h3>Création du site</h3>
-        <p class="amount"><small>dès</small> 400 €</p>
+        <p class="amount"><small>dès</small> 400 €</p>
         <p class="when">Pas d’acompte. Vous payez dans les 7 jours après la mise en ligne.</p>
         <ul>
           <li>Site vitrine d’une page, animé ou non, fait pour le téléphone d’abord</li>
           <li>Toutes les modifications faites ensemble pendant la création</li>
-          <li>Page supplémentaire : 75 €</li>
-          <li>Tableau de gestion : prix, produits et horaires que vous modifiez vous-même</li>
+          <li>Page supplémentaire : 75 €</li>
+          <li>Tableau de gestion : prix, produits et horaires que vous modifiez vous-même</li>
           <li>Votre fiche Google Maps, créée et remplie</li>
           <li>Hébergement et correction des bugs compris, avec ou sans abonnement</li>
           <li>Le site et ses fichiers sont à vous</li>
@@ -539,12 +558,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <ul>
           <li>Vos photos, textes et couleurs changés autant de fois que vous voulez</li>
         </ul>
-        <p class="sans">Sans abonnement, c’est 10 € la modification. Les prix et les horaires, vous les changez vous-même gratuitement dans les deux cas.</p>
+        <p class="sans">Sans abonnement, c’est 10 € la modification. Les prix et les horaires, vous les changez vous-même gratuitement dans les deux cas.</p>
       </div>
     </div>
     <div class="notes">
-      <div><b>Nom de domaine</b> : il est à votre nom et à votre charge (environ 10 € par an), avec ou sans abonnement. Je vous aide à l’acheter.</div>
-      <div><b>Paiement</b> : si le site n’est pas payé 7 jours après la mise en ligne, je le retire. Le prix exact de la création dépend du nombre de pages, et vous l’avez par écrit avant de commencer.</div>
+      <div><b>Nom de domaine</b> : il est à votre nom et à votre charge (environ 10 € par an), avec ou sans abonnement. Je vous aide à l’acheter.</div>
+      <div><b>Paiement</b> : si le site n’est pas payé 7 jours après la mise en ligne, je le retire. Le prix exact dépend du nombre de pages.</div>
     </div>
   </div>
 </section>
@@ -553,13 +572,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="faq">
   <div class="wrap faq">
     <div class="sh"><h2>Ce qu’on me demande souvent</h2></div>
-    <details><summary>J’ai déjà Instagram, ça ne suffit pas ?</summary><p>Instagram est utile pour montrer vos produits. Mais quand quelqu’un cherche « coiffeur près de moi » sur Google, c’est un site et une fiche Google qui apparaissent, pas votre compte Instagram.</p></details>
-    <details><summary>Quelqu’un de ma famille peut me le faire, non ?</summary><p>Très bien, si cette personne a le temps de le mettre à jour et de le suivre dans la durée. Sinon, je le fais pour vous et je reste disponible quand vous voulez changer quelque chose.</p></details>
-    <details><summary>Je n’y connais rien en informatique.</summary><p>Pas besoin. Je viens vous voir, vous me dites ce que vous voulez et je m’occupe du reste.</p></details>
-    <details><summary>Et si je veux changer mes horaires ou mes photos ?</summary><p>Vos prix, produits et horaires se modifient directement dans votre tableau, depuis votre téléphone : le site se met à jour automatiquement. Pour le reste (photos, textes), un simple message suffit : c’est inclus dans l’abonnement, ou 10 € par modification sans abonnement.</p></details>
-    <details><summary>Le tableau, c’est compliqué ?</summary><p>Non. C’est un tableau Google Sheets, ça s’utilise comme Excel, depuis votre téléphone. Vous changez une case et le site change. Si le tableau est en panne, le site reste en ligne avec la carte mise à la création.</p></details>
-    <details><summary>Et si je ne prends pas l’abonnement ?</summary><p>Votre site reste en ligne. Vos prix et horaires se changent depuis votre tableau, et les bugs sont corrigés sans frais. Comme avec l’abonnement, le nom de domaine est à votre nom et à votre charge (environ 10 € par an), et je vous accompagne pour l’acheter. Chaque modification esthétique de ma part coûte 10 €.</p></details>
-    <details><summary>Je dois payer avant de voir quelque chose ?</summary><p>Non. La maquette est gratuite et il n’y a pas d’acompte. Vous payez dans les 7 jours qui suivent la mise en ligne du site.</p></details>
+    <details><summary>J’ai déjà Instagram, ça ne suffit pas ?</summary><p>Gardez-le, c’est très bien pour montrer vos produits. Mais quand on tape « coiffeur près de moi », Google montre surtout des fiches Maps et des sites.</p></details>
+    <details><summary>Quelqu’un de ma famille peut me le faire, non ?</summary><p>Oui, si cette personne a le temps de s’en occuper dans un an aussi. Sinon je le fais, et vous m’appelez quand il y a quelque chose à changer.</p></details>
+    <details><summary>Je n’y connais rien en informatique.</summary><p>Pas besoin. Vous me dites ce que vous voulez et je m’occupe du reste.</p></details>
+    <details><summary>Et si je veux changer mes horaires ou mes photos ?</summary><p>Les horaires, les prix et les produits, vous les changez vous-même dans le tableau. Pour une photo ou un texte, vous m’envoyez un message : c’est compris dans l’abonnement, ou 10 € la modification.</p></details>
+    <details><summary>Le tableau, c’est compliqué ?</summary><p>Non. Vous ouvrez Google Sheets sur votre téléphone, vous changez une case et le site change. Si le tableau est en panne, le site affiche la carte enregistrée à la création.</p></details>
+    <details><summary>Et si je ne prends pas l’abonnement ?</summary><p>Votre site reste en ligne, vous changez vos prix et vos horaires, et je corrige les bugs gratuitement. Vous payez 10 € quand vous me demandez de changer autre chose.</p></details>
+    <details><summary>Je dois payer avant de voir quelque chose ?</summary><p>Non. La maquette est gratuite et je ne prends pas d’acompte.</p></details>
   </div>
 </section>
 
@@ -600,6 +619,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var tx=0,ty=0,cur=-1,ticking=false;
   function clamp(v){return v<0?0:v>1?1:v}
   function ease(v){return v*v*(3-2*v)}
+  var H={};
+  function measure(){
+    if(!mobile.matches)return;
+    var land=innerHeight<480,top=84,d=document.querySelector('.dock').offsetHeight;
+    function hh(i){return land?top:top+txts[i].offsetHeight}
+    H={hero:hh(0),step:Math.max(hh(1),hh(2),hh(3),hh(4),hh(5)),end:hh(6),low:document.querySelector('.stage').clientHeight-d,first:land?.42:Math.min(.95,innerWidth/395)};
+  }
   function frame(){
     ticking=false;
     var r=story.getBoundingClientRect(),span=r.height-innerHeight;
@@ -609,9 +635,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     phone.classList.toggle('x',e>.3&&s>0&&s<6);
     phone.style.setProperty('--rx',(e*38+ty)+'deg');
     phone.style.transform='';
-    var ms=mobile.matches?Math.max(.4,Math.min(.62,(scene.clientHeight-30)/590)):1;
-    phone.style.setProperty('--ms',ms.toFixed(3));
-    phone.style.setProperty('--ry',(tx-e*0)+'deg');
+    if(mobile.matches){
+      /* sur téléphone : la maquette suit la hauteur du texte et reste entière au-dessus de la barre du bas */
+      var a=ease(clamp((t-.03)/.08)),b=ease(clamp((t-.11)/.05)),c=ease(clamp((t-.86)/.05));
+      var y1=H.step+16,y2=H.end+24,m1=Math.max(.3,Math.min(.62,(H.low-y1-12)/690)),m2=Math.max(.3,Math.min(.72,(H.low-y2-14)/590));
+      var ms=H.first+(m1-H.first)*a;ms+=(m2-ms)*c;
+      var y=H.hero+22;y+=(y1-y)*b;y+=(y2-y)*c;y+=58*ms*e;
+      scene.style.setProperty('--ms',ms.toFixed(3));scene.style.setProperty('--y',y.toFixed(1)+'px');
+    }
+    phone.style.setProperty('--ry',tx+'deg');
     phone.querySelector('.body').style.transform='translateX('+(-e*(mobile.matches?0:40))+'px) rotateZ('+(-e*(mobile.matches?18:28))+'deg)';
     for(var i=0;i<bands.length;i++){
       bands[i].style.transform='translateY('+(e*(i-1.5)*46)+'px) translateX('+(-e*i*14)+'px) translateZ('+(e*(40+i*72)*(mobile.matches?.6:1))+'px)';
@@ -625,14 +657,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     }
   }
   function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
-  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  addEventListener('scroll',req,{passive:true});
+  function again(){measure();req()}
+  addEventListener('resize',again);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
   /* inclinaison du téléphone selon la souris (seulement au repos) */
   document.querySelector('.stage').addEventListener('pointermove',function(e){
     if(e.pointerType!=='mouse')return;
     tx=(e.clientX/innerWidth-.5)*22;ty=-(e.clientY/innerHeight-.5)*14;
     req();
   });
-  frame();
+  measure();frame();
+
+  /* la barre du bas s'efface quand le numéro est déjà à l'écran */
+  var dock=document.querySelector('.dock');
+  new IntersectionObserver(function(e){dock.classList.toggle('off',e[0].isIntersecting)},{rootMargin:'0px 0px -45% 0px'}).observe(document.getElementById('contact'));
 
   /* démo du tableau : chaque saisie met à jour le mini-téléphone */
   var sync=document.getElementById('sync'),st;
@@ -641,7 +679,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     inp.addEventListener('input',function(){
       var v=inp.value.trim()||'—';
       if(inp.hasAttribute('data-h')){var h=document.getElementById('mh');h.textContent='Aujourd’hui, '+v;flash(h);return}
-      if(/^\d+([.,]\d{1,2})?$/.test(v))v=v.replace('.',',')+' €';
+      var n=/^(\d+)(?:[.,](\d{0,2}))?\s*€?$/.exec(v);
+      if(n)v=n[1]+(n[2]?','+(n[2]+'0').slice(0,2):'')+' €';
       var m=document.querySelector('[data-m="'+inp.dataset.i+'"]');
       m.textContent=v;flash(m);
     });
@@ -662,8 +701,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     var COLORS=['#E8708F','#F2A93B','#3FBF85','#6E8BFF'];
     function fill(s){
       $('aKind').textContent=s.kind;$('aTitle').textContent=s.name;$('aTag').textContent=s.tag;$('aHours').textContent='Aujourd’hui, '+s.hours;
-      $('aMenu').innerHTML=s.menu.map(function(m){return '<div class="it"><span>'+m[0]+'</span><b>'+m[1].replace(' €','\u202f€')+'</b></div>'}).join('');
-      $('aToastT').textContent=s.url+' est en ligne';
+      $('aMenu').innerHTML=s.menu.map(function(m){return '<div class="it"><span>'+m[0]+'</span><b>'+m[1].replace(' €','\u00a0€')+'</b></div>'}).join('');
+      $('aToastT').textContent=s.url+'\nest en ligne';
       $('aMT').textContent=s.mt;$('aNote').textContent=s.note;$('aArt').innerHTML=s.art;
       page.classList.remove('t0','t1','t2');page.classList.add('t'+SHOPS.indexOf(s));
     }
