@@ -118,50 +118,6 @@ section{position:relative;padding-block:104px}
 .sh h2{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:800}
 .sh p{margin-top:16px;font-size:1.12rem;color:var(--muted)}
 
-/* avant / après */
-.ba{position:relative;max-width:960px;margin:0 auto;aspect-ratio:16/10;border-radius:13px;overflow:hidden;border:1.5px solid var(--line);user-select:none;touch-action:pan-y;--p:50%}
-.ba .side{position:absolute;inset:0;display:flex;flex-direction:column}
-.ba .after{clip-path:inset(0 0 0 var(--p))}
-.ba .url{flex:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;font-size:.78rem}
-.ba .url i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.35}
-.ba .url span{margin-left:8px;padding:4px 12px;border-radius:8px;flex:1;max-width:260px}
-.ba .lab{position:absolute;bottom:16px;z-index:3;font:600 .85rem var(--body);padding:6px 11px;border-radius:6px;background:var(--ink);color:#fff}
-.ba .before .lab{left:16px}
-.ba .after .lab{right:16px;background:var(--blue);color:var(--ink)}
-.ba .handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;z-index:4;pointer-events:none}
-.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);font-size:1.2rem;border:2px solid var(--ink)}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:5}
-/* le vieux site */
-.old{background:#D9D4C7;color:#222;font-family:"Times New Roman",Times,serif}
-.old .url{background:#C9C9C9;color:#444;font-family:Arial,sans-serif}
-.old .url span{background:#fff}
-.old .pg{flex:1;overflow:hidden;margin:10px auto 0;width:94%;background:#FFFDF4;border:2px outset #bbb;padding:10px 14px;font-size:13px;line-height:1.35}
-.old .ban{background:linear-gradient(#3B6FD8,#1B3E8F);color:#FFEB3B;font:bold 20px "Comic Sans MS","Comic Sans",cursive;text-align:center;padding:8px;border:2px ridge #FFD700}
-.old .nav{margin:6px 0;text-align:center;font-size:13px}
-.old .nav a{color:#0000EE;text-decoration:underline}
-.old .row{display:flex;gap:12px;margin-top:8px}
-.old .img{flex:none;width:30%;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#c8c0b0 0 6px,#d6cfc0 6px 12px);display:grid;place-items:center;font:11px Arial;color:#777;border:1px solid #999}
-.old .red{color:#C00;font-weight:bold}
-.old .foot{margin-top:10px;font-size:11px;color:#777;text-align:center}
-/* notre site */
-.neo{background:#F3EBDD;color:#17352B}
-.neo .url{background:#0F261E;color:#A9BDB3}
-.neo .url span{background:#1E4034;color:#F3EBDD}
-.neo .hero{position:relative;flex:1;padding:20px 26px 20px 44px;background:repeating-linear-gradient(-45deg,#F3EBDD 0 14px,#C23B2E 14px 28px,#F3EBDD 28px 42px,#2B5C8A 42px 56px) right/18px 100% no-repeat,#17352B;padding-right:48px;display:flex;flex-direction:column;justify-content:space-between}
-.neo .nv{display:flex;justify-content:space-between;align-items:center;font:800 1.15rem var(--display);color:#F3EBDD}
-.neo .nv small{font:600 .85rem var(--body)}
-.neo h3{font:800 clamp(2.4rem,6vw,4.4rem)/.88 var(--display);font-stretch:75%;color:#F3EBDD}
-.neo .tag{font-size:.88rem;color:#F3EBDD;margin-top:10px}
-.neo .hero > div:last-child{text-align:right}
-.neo .bt{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px}
-.neo .menu div{text-align:right}
-.neo .bt span{padding:10px 16px;border-radius:4px;font:700 .82rem var(--body);border:1.5px solid #F3EBDD;color:#F3EBDD}
-.neo .bt span:first-child{background:#F3EBDD;color:#17352B}
-.neo .menu{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 48px 60px 26px}
-.neo .menu div{font-size:.88rem}
-.neo .menu b{display:block;font:800 1.5rem/1.1 var(--display);font-stretch:75%;color:#17352B}
-.bacap{max-width:960px;margin:16px auto 0;color:var(--muted);font-size:.95rem}
-
 /* démo du tableau */
 .demo{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .sheet{border-radius:8px;overflow:hidden;background:#fff;color:#202124}
@@ -352,12 +308,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   section{padding-block:80px}
   .price{padding:26px 22px}
   .price.side{padding:36px 0 0}
-  .ba{aspect-ratio:auto;height:540px}
-  .old .row{flex-direction:column}
-  .old .img{width:60%}
-  .neo .menu{grid-template-columns:1fr;gap:4px;padding:12px 32px 56px 18px}
-  .neo .menu b{display:inline;margin-right:8px}
-  .neo .hero{padding:18px 32px 18px 18px}
   .atl .chrome{padding:0 8px 0 12px;gap:6px}
   .atl .chrome i{width:8px;height:8px}
   .atl .addr{margin-left:4px;padding:0 9px;font-size:.7rem}
@@ -496,43 +446,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="cur" id="aCur"><svg viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.7-4.4 3 6.6 3-1.4-3-6.4h6.4z" fill="#fff" stroke="#07080D" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
     </div>
     <p class="atlcap">Ces commerces sont inventés pour la démo. Le vôtre aura son propre dessin.</p>
-  </div>
-</section>
-
-<!-- Avant / après -->
-<section>
-  <div class="wrap">
-    <div class="sh">
-      <h2>Le même salon, avant et après.</h2>
-      <p>À gauche, le genre de site qu’on croise encore souvent. À droite, le même salon refait par moi. Faites glisser la barre.</p>
-    </div>
-    <div class="ba" id="ba">
-      <div class="side old before">
-        <div class="url"><i></i><i></i><i></i><span>lesalon.fr</span></div>
-        <div class="pg">
-          <div class="ban">Bienvenue sur le site du Salon !!!</div>
-          <div class="nav"><a>Accueil</a> | <a>Menu</a> | <a>Contact</a> | <a>Livre d’or</a></div>
-          <div class="row">
-            <div class="img">photo.jpg</div>
-            <div>Le Salon vous accueille pour toutes vos coupes. Venez nous rendre visite !<br><br><span class="red">Horaires : nous consulter</span><br>Nos tarifs sont disponibles en <a style="color:#0000EE;text-decoration:underline">PDF (4 Mo)</a>.</div>
-          </div>
-          <div class="foot">© 2014 · Site optimisé pour Internet Explorer · Vous êtes le visiteur n° 001284</div>
-        </div>
-        <span class="lab">Vieux site</span>
-      </div>
-      <div class="side neo after">
-        <div class="url"><i></i><i></i><i></i><span>lesalon.fr</span></div>
-        <div class="hero">
-          <div class="nv">Le Salon <small>Ouvert jusqu’à 20h</small></div>
-          <div><h3>Coupes<br>&amp; barbes</h3><div class="tag">Avec ou sans rendez-vous, 12 rue de la Gare</div><div class="bt"><span>Réserver</span><span>Appeler</span><span>Itinéraire</span></div></div>
-        </div>
-        <div class="menu"><div><b>15 €</b>Coupe homme</div><div><b>22 €</b>Coupe + barbe</div><div><b>10 €</b>Coupe enfant</div></div>
-        <span class="lab">Site B Studio</span>
-      </div>
-      <div class="handle"></div>
-      <input type="range" min="3" max="97" value="50" aria-label="Comparer le vieux site et le site B Studio">
-    </div>
-    <p class="bacap">Salon inventé pour l’exemple. Je ne recopie pas un modèle d’un client à l’autre.</p>
   </div>
 </section>
 
@@ -711,10 +624,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     req();
   });
   frame();
-
-  /* avant / après */
-  var ba=document.getElementById('ba'),rg=ba.querySelector('input');
-  rg.addEventListener('input',function(){ba.style.setProperty('--p',rg.value+'%')});
 
   /* démo du tableau : chaque saisie met à jour le mini-téléphone */
   var sync=document.getElementById('sync'),st;
