@@ -5,14 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="B Studio crée le site web des commerces locaux en Île-de-France : site mobile, fiche Google Maps, prix et horaires modifiables par vous.">
 <meta name="theme-color" content="#121418">
-<meta property="og:title" content="B Studio · Sites web pour commerces locaux">
+<meta property="og:title" content="B Studio, sites web pour commerces en Île-de-France">
 <meta property="og:description" content="Votre site, votre fiche Google Maps, vos prix modifiables depuis votre téléphone. Dès 400 €.">
 <meta property="og:url" content="https://bstudioweb.fr/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234F8CFF'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='38' text-anchor='middle' fill='%23121418'%3EB%3C/text%3E%3C/svg%3E">
-<title>B Studio</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<meta property="og:image" content="https://bstudioweb.fr/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bstudioweb.fr/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>B Studio, sites web pour commerces en Île-de-France</title>
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:500 800;font-stretch:75% 100%;font-display:swap;src:url(/fonts/bricolage-grotesque.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url(/fonts/instrument-sans.woff2) format("woff2")}
 /* Concept : le site se construit sous vos yeux. Même univers que la carte de visite : charbon et bleu en aplats, l'anneau bleu, titres serrés comme sur une enseigne. Pas de lueur ni de dégradé. */
 :root{
   --ink:#121418;--panel:#1B1E24;--panel2:#1B1E24;--line:#3A3F49;
@@ -158,6 +164,8 @@ section{position:relative;padding-block:104px}
 .price.side{padding-inline:0}
 .amount{font:800 clamp(5rem,12vw,9.5rem)/.82 var(--display);font-stretch:75%;letter-spacing:-.02em;margin-top:18px}
 .amount small{font:600 1.15rem var(--body);letter-spacing:0;margin-right:2px}
+.price .sans{padding-top:12px;border-top:1.5px solid var(--line);color:var(--muted)}
+.price .when{margin-top:20px;font-weight:600;font-size:1.12rem;max-width:26em}
 .price ul{list-style:none;margin:28px 0 0;padding:0}
 .price li{padding:11px 0;border-top:1.5px solid var(--line)}
 .price.hero li{border-color:rgba(18,20,24,.3)}
@@ -340,7 +348,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <a class="logo" href="#haut"><i>B</i>B Studio</a>
     <nav>
-      <a class="lk" href="#tableau">Le tableau</a>
+      <a class="lk" href="#tableau">Essayer</a>
       <a class="lk m" href="#tarifs">Tarifs</a>
       <a class="lk" href="#faq">Questions</a>
       <a class="btn main" href="#contact">Maquette gratuite</a>
@@ -356,7 +364,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="txt on" data-s="0">
         <h1>Quand on vous cherche, on vous trouve.</h1>
         <p class="mlead">Je crée des sites pour les commerces <span style="white-space:nowrap">d’Île-de-France</span>. Dès 400 €, que vous payez après la mise en ligne.</p>
-        <p class="lead">Je crée des sites pour les restaurants, les salons et les boutiques <span style="white-space:nowrap">d’Île-de-France</span>. Vos clients y trouvent vos horaires, votre adresse et vos prix, et vous changez les prix vous-même.</p>
+        <p class="lead">Je crée des sites pour les restaurants, les salons et les boutiques <span style="white-space:nowrap">d’Île-de-France</span>. Vos clients y trouvent vos horaires, votre adresse et vos prix. C’est à partir de 400 €, et vous payez après la mise en ligne.</p>
         <div class="cta">
           <a class="btn main" href="#contact">Demander une maquette gratuite</a>
           <a class="btn ghost" href="#tarifs">Voir les tarifs</a>
@@ -512,6 +520,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="price hero">
         <h3>Création du site</h3>
         <p class="amount"><small>dès</small> 400 €</p>
+        <p class="when">Pas d’acompte. Vous payez dans les 7 jours après la mise en ligne.</p>
         <ul>
           <li>Site vitrine d’une page, animé ou non, fait pour le téléphone d’abord</li>
           <li>Toutes les modifications faites ensemble pendant la création</li>
@@ -528,14 +537,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="opt">25 €<small> / mois</small></p>
         <p class="tagline">Sans engagement</p>
         <ul>
-          <li>Modifications esthétiques illimitées : photos, textes, couleurs</li>
-          <li>Page supplémentaire : 75 €, comme sans abonnement</li>
+          <li>Vos photos, textes et couleurs changés autant de fois que vous voulez</li>
         </ul>
+        <p class="sans">Sans abonnement, c’est 10 € la modification. Les prix et les horaires, vous les changez vous-même gratuitement dans les deux cas.</p>
       </div>
     </div>
     <div class="notes">
-      <div><b>Nom de domaine</b> : il est à votre nom et à votre charge (environ 10 € par an), avec ou sans abonnement. <b>Sans abonnement</b>, chaque modification esthétique de ma part coûte 10 €. Vos prix et horaires se changent toujours gratuitement depuis votre tableau.</div>
-      <div><b>Paiement</b> : pas d’acompte. Vous avez 7 jours pour payer à partir de la mise en ligne ; passé ce délai, le site est retiré. Le prix exact de la création dépend du nombre de pages, et vous l’avez par écrit avant de commencer.</div>
+      <div><b>Nom de domaine</b> : il est à votre nom et à votre charge (environ 10 € par an), avec ou sans abonnement. Je vous aide à l’acheter.</div>
+      <div><b>Paiement</b> : si le site n’est pas payé 7 jours après la mise en ligne, je le retire. Le prix exact de la création dépend du nombre de pages, et vous l’avez par écrit avant de commencer.</div>
     </div>
   </div>
 </section>
@@ -565,14 +574,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <a class="btn main" href="tel:+33766768655">Appeler</a>
         <button class="btn ghost" id="copy" type="button">Copier l’adresse e-mail</button>
       </div>
-      <p class="mail"><span id="addr">bstudio.bpro@gmail.com</span> <span id="copied" aria-live="polite"></span></p>
+      <p class="mail"><a id="addr" href="mailto:bstudio.bpro@gmail.com">bstudio.bpro@gmail.com</a> <span id="copied" aria-live="polite"></span></p>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap"><span>© B Studio, sites web pour commerces locaux</span><span>Île-de-France</span></div>
+  <div class="wrap"><span>© B Studio, sites web pour commerces locaux</span><a href="/confidentialite.html">Confidentialité</a></div>
 </footer>
 
 <div class="dock">
